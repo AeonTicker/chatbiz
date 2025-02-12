@@ -106,7 +106,7 @@ const UploadPage: React.FC = () => {
       {extractedText && (
         <div className="mt-6 p-4 bg-gray-100 rounded">
           <h2 className="text-lg font-semibold mb-2">Extracted Text:</h2>
-          <p className="text-sm text-gray-700 whitespace-pre-wrap">{extractedText}</p>
+          <p className="text-sm text-gray-700 whitespace-pre-wrap">{extractedText.slice(0, 100)}</p>
         </div>
       )}
     </div>

@@ -489,17 +489,17 @@ const FeaturesListicle = () => {
             </span>
           ))}
         </div>
-        <div className="bg-base-200">
+        <div className="bg-base-100">
           <div className="max-w-3xl mx-auto flex flex-col md:flex-row justify-center md:justify-start md:items-center gap-12">
             <div
               className="text-base-content/80 leading-relaxed space-y-4 px-12 md:px-0 py-12 max-w-xl animate-opacity"
               key={featureSelected}
             >
               <h3 className="font-semibold text-base-content text-lg">
-                {features.find((f) => f.name === featureSelected)["name"]}
+                {features.find((f) => f.name === featureSelected)?.name}
               </h3>
 
-              {features.find((f) => f.name === featureSelected)["description"]}
+              {features.find((f) => f.name === featureSelected)?.description}
             </div>
           </div>
         </div>

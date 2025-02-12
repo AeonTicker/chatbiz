@@ -4,10 +4,10 @@ import config from "@/config";
 
 const Hero = () => {
   return (
-    <section className="max-w-7xl mx-auto bg-base-100 flex flex-col lg:flex-row items-center justify-center gap-16 lg:gap-20 px-8 py-8 lg:py-20">
+      <section className="w-full min-h-screen bg-base-100 text-base-content flex flex-col lg:flex-row items-center justify-center gap-16 lg:gap-20 px-8 py-8 lg:py-20">
       <div className="flex flex-col gap-10 lg:gap-14 items-center justify-center text-center lg:text-left lg:items-start">
         <a
-          href="https://www.producthunt.com/posts/shipfast-2?utm_source=badge-top-post-badge&utm_medium=badge&utm_souce=badge-shipfast&#0045;2"
+          href="https://www.producthunt.com/"
           target="_blank"
           className=" -mb-4 md:-mb-6 group"
           title="Product Hunt link"
@@ -22,11 +22,11 @@ const Hero = () => {
         </a>
 
         <h1 className="font-extrabold text-4xl lg:text-6xl tracking-tight md:-mb-4">
-          Write company documents in minutes, not hours.
+          Get the best science out the drawer, fast.
         </h1>
         <p className="text-lg opacity-80 leading-relaxed">
-          The AI worker you need to write Grants, Newsletters, Business Plans, or any other 
-          company document. From idea to final document in minutes.
+          An autonomous AI agent powered by DeepSeek's R1 model, analyzing scientific papers 
+          for technology readiness and market potential 🧬🤖🔬
         </p>
         <button className="btn btn-primary btn-wide">
           Get {config.appName}
@@ -36,7 +36,7 @@ const Hero = () => {
       </div>
       <div className="lg:w-full">
         <Image
-          src="https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3540&q=80"
+          src="https://images.unsplash.com/photo-1678527973176-e53c88287c7e?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
           alt="Product Demo"
           className="w-full"
           priority={true}

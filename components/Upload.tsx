@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { supabase } from '@/lib/supabase';
+import { supabase } from '../lib/supabase';
+
 
 const UploadPage: React.FC = () => {
   const [file, setFile] = useState<File | null>(null);
@@ -125,7 +126,7 @@ const UploadPage: React.FC = () => {
       </button>
       {errorMessage && <p className="text-red-500 mt-4">{errorMessage}</p>}
       {extractedText && (
-        <div className="mt-6 p-4 bg-gray-100 rounded">
+        <div className="mt-6 p-4 bg-gray-200 rounded">
           <h2 className="text-lg font-semibold mb-2">Extracted Text Preview:</h2>
           <p className="text-sm text-gray-700 whitespace-pre-wrap">
             {extractedText.slice(0, 100)}...
@@ -147,7 +148,7 @@ const UploadPage: React.FC = () => {
         </>
       )}
       {analysis && (
-        <div className="mt-6 p-4 bg-gray-100 rounded">
+        <div className="mt-6 p-4 bg-gray-200 rounded">
           <h2 className="text-lg font-semibold mb-2">Analysis Result:</h2>
           <p className="text-sm text-gray-700 whitespace-pre-wrap">{analysis}</p>
         </div>

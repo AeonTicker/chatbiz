@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import apiClient from "@/libs/api";
+import apiClient from "@/lib/api";
 import config from "@/config";
 
 // This component is used to create Stripe Checkout Sessions
@@ -21,7 +21,7 @@ const ButtonCheckout = ({
     setIsLoading(true);
 
     try {
-      const { url }: { url: string } = await apiClient.post(
+      const response = await apiClient.post<{ url: string }>(
         "/stripe/create-checkout",
         {
           priceId,
@@ -31,6 +31,7 @@ const ButtonCheckout = ({
         }
       );
 
+      const { url } = response.data;
       window.location.href = url;
     } catch (e) {
       console.error(e);

@@ -41,7 +41,7 @@ const UploadPage: React.FC = () => {
 
       console.log('File uploaded successfully:', data);
 
-      // Step 2: Send file to `/api/pdf-parser` for text extraction
+      // Step 2: Send file to `/api/pdfparser` for text extraction
       const formData = new FormData();
       formData.append('file', file);
 

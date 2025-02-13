@@ -104,57 +104,105 @@ const UploadPage: React.FC = () => {
   };
 
   return (
-    <div className="p-6 max-w-md mx-auto bg-white rounded-lg shadow-md">
-      <h1 className="text-xl font-bold mb-4">Upload and Analyze PDF</h1>
-      <input
-        type="file"
-        accept="application/pdf"
-        onChange={handleFileChange}
-        className="mb-4"
-      />
-      {file && (
-        <p className="text-sm text-gray-600 mb-2">Selected File: {file.name}</p>
-      )}
-      <button
-        onClick={handleUpload}
-        disabled={uploading}
-        className={`px-4 py-2 rounded-lg text-white ${
-          uploading ? 'bg-gray-400' : 'bg-blue-500 hover:bg-blue-600'
-        }`}
-      >
-        {uploading ? 'Uploading...' : 'Upload and Extract Text'}
-      </button>
-      {errorMessage && <p className="text-red-500 mt-4">{errorMessage}</p>}
-      {extractedText && (
-        <div className="mt-6 p-4 bg-gray-200 rounded">
-          <h2 className="text-lg font-semibold mb-2">Extracted Text Preview:</h2>
-          <p className="text-sm text-gray-700 whitespace-pre-wrap">
-            {extractedText.slice(0, 100)}...
-          </p>
-        </div>
-      )}
-      {extractedText && (
-        <>
 
-          <button
-            onClick={handleAnalyze}
-            disabled={analyzing}
-            className={`mt-4 px-4 py-2 rounded-lg text-white ${
-              analyzing ? 'bg-gray-400' : 'bg-purple-500 hover:bg-purple-600'
-            }`}
-          >
-            {analyzing ? 'Analyzing...' : 'Analyze Document'}
-          </button>
-        </>
+ <div className="flex flex-col items-center justify-start min-h-[50vh] bg-white text-gray-900 px-6 pb-16">
+      {/* Header */}
+      <div className="text-center">
+        <h1 className="text-2xl font-extrabold text-gray-900">Analyze your scientific paper</h1>
+ </div>
+  
+      {/* File Drop Zone */}
+      <label
+        htmlFor="file-upload"
+        className="mt-8 w-full max-w-2xl border-2 border-dashed border-blue-300 rounded-lg bg-blue-50 p-8 flex flex-col items-center cursor-pointer hover:bg-blue-100 transition"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          className="w-12 h-12 text-blue-500"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+        >
+          <path
+            fillRule="evenodd"
+            d="M12 3.75a.75.75 0 0 1 .75.75v7.25h2.5a.75.75 0 0 1 .53 1.28l-4 4a.75.75 0 0 1-1.06 0l-4-4a.75.75 0 0 1 .53-1.28h2.5V4.5a.75.75 0 0 1 .75-.75Zm-7.5 14a.75.75 0 0 0 0 1.5h15a.75.75 0 0 0 0-1.5H4.5Z"
+            clipRule="evenodd"
+          />
+        </svg>
+        <p className="mt-4 text-lg font-semibold text-gray-700">Drop your document here</p>
+        <p className="text-sm text-gray-500">Support for PDF and document files</p>
+        <input
+          id="file-upload"
+          type="file"
+          accept="application/pdf"
+          onChange={handleFileChange}
+          className="hidden"
+        />
+      </label>
+  
+      {/* Selected File Preview */}
+      {file && (
+        <p className="mt-4 text-sm text-gray-700">
+          Selected File: <span className="font-semibold">{file.name}</span>
+        </p>
       )}
+  
+      {/* Upload Button */}
+    <button
+    onClick={handleUpload}
+    disabled={uploading}
+    className={`mt-6 px-6 py-3 text-lg font-semibold text-white rounded-lg shadow-md ${
+        uploading
+        ? "bg-gray-400"
+        : extractedText
+        ? "bg-blue-400"
+         : "bg-blue-600 hover:bg-blue-700 transition"
+      }`}
+    >
+    {uploading ? "Uploading..." : "Upload and Read Text"}
+    </button>
+
+    {/* Error Message */}
+    {errorMessage && <p className="mt-4 text-red-500">{errorMessage}</p>}
+
+    {/* Success Message */}
+    {extractedText && !errorMessage && (
+    <p className="mt-4 text-green-500">Upload Successful</p>
+    )}
+
+    {/* Extracted Text Preview */}
+    {extractedText && (
+    <div className="mt-6 p-4 rounded-lg bg-gray-50 rounded-lg max-w-2xl w-full">
+        <h2 className="text-lg font-semibold mb-2">Extracted Text Preview:</h2>
+        <p className="text-sm text-gray-700 whitespace-pre-wrap">
+        {extractedText.slice(0, 100)} [...]
+        </p>
+    </div>
+    )}
+
+  
+      {/* Analyze Button */}
+      {extractedText && (
+        <button
+          onClick={handleAnalyze}
+          disabled={analyzing}
+          className={`mt-10 px-6 py-3 text-lg font-semibold text-white rounded-lg shadow-md mb-4 ${
+            analyzing
+            ? "bg-gray-400"
+            : "bg-transparent border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition"
+          }`}
+        >
+          {analyzing ? "Analyzing..." : "Analyze Document"}
+        </button>
+      )}
+  
+      {/* Analysis Result */}
       {analysis && (
-        <div className="mt-6 p-4 bg-gray-200 rounded">
+        <div className="mt-6 p-4 bg-blue-50 border-2 border-blue-300 rounded-lg max-w-2xl">
           <h2 className="text-lg font-semibold mb-2">Analysis Result:</h2>
           <p className="text-sm text-gray-700 whitespace-pre-wrap">{analysis}</p>
         </div>
       )}
     </div>
-  );
-};
-
+  )
+}
 export default UploadPage;

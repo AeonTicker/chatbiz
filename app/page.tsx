@@ -1,6 +1,7 @@
 import { Suspense } from 'react'
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import HeroLight from "@/components/HeroLight";
 import Problem from "@/components/Problem";
 import FeaturesAccordion from "@/components/FeaturesAccordion";
 import Pricing from "@/components/Pricing";
@@ -17,7 +18,7 @@ export default function Home() {
         <Header />
       </Suspense>
       <main>
-        <Hero />
+        <HeroLight />
         <Upload />
       </main>
       <Footer />

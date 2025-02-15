@@ -18,7 +18,7 @@ export const extractPdfText = async (file: File): Promise<string> => {
 
     // Process the PDF buffer.
     const pdfData = await pdf(pdfBuffer);
-    console.log("📌 extractPdfText: Full pdfData:", pdfData);
+    console.log("📌 extractPdfText: buffered pdfData:");
 
     // Use a type assertion to extend the result with an optional pageData property.
     const extendedResult = pdfData as { text: string; pageData?: string[] };

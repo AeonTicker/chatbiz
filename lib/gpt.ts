@@ -32,7 +32,7 @@ export const sendOpenAi = async (
   try {
     const res = await axios.post(url, body, options);
 
-    const answer = res.data.choices[0].message.content;
+    const answer = (res.data as any).choices[0].message.content;
     const usage = res?.data?.usage;
 
     console.log('>>> ' + answer);

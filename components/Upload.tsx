@@ -12,6 +12,9 @@ const UploadPage: React.FC = () => {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [analyzing, setAnalyzing] = useState<boolean>(false);
   const [customPrompt, setCustomPrompt] = useState<string>("");
+  // Add at the top with your other state hooks:
+  const [documentId, setDocumentId] = useState<string | null>(null);
+
 
   // Handle file selection
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -59,12 +62,16 @@ const UploadPage: React.FC = () => {
       console.log('Extracted text:', result.text);
 
       // Step 3: Save extracted text in Supabase (documents table)
-      const { error: dbError } = await supabase
+      const { data: documentData, error: documentError } = await supabase
         .from('documents')
-        .insert([{ file_name: file.name, content: result.text }]);
-      if (dbError) {
-        throw new Error(`Failed to save document metadata: ${dbError.message}`);
+        .insert([{ file_name: file.name, content: result.text }])
+        .select('id'); // specify the uuid column, or use .select() to return all columns
+
+      if (documentError) {
+        throw new Error(`Failed to save document metadata: ${documentError.message}`);
       }
+      
+      setDocumentId(documentData[0].id);
       console.log('Document saved in database.');
     } catch (error: any) {
       setErrorMessage(error.message || 'An unexpected error occurred.');
@@ -86,6 +93,7 @@ const UploadPage: React.FC = () => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          documentId,
           content: extractedText,
           customPrompt: customPrompt
         })
@@ -94,8 +102,9 @@ const UploadPage: React.FC = () => {
       if (result.error) {
         throw new Error(result.error);
       }
-      setAnalysis(result.response);
-      console.log('Analysis result:', result.response);
+      const finalAnalysis = `Chunk Count: ${result.chunkCount}, Selected Tokens from top Chunks: ${result.usedTokens}\n\n${result.response}`;
+      setAnalysis(finalAnalysis);
+      console.log('Analysis result:', finalAnalysis);
     } catch (error: any) {
       setErrorMessage(error.message || 'Analysis failed.');
     } finally {
@@ -185,7 +194,7 @@ const UploadPage: React.FC = () => {
         <button
           onClick={handleAnalyze}
           disabled={analyzing}
-          className={`mt-10 px-6 py-3 text-lg font-semibold text-white rounded-lg shadow-md mb-4 ${
+          className={`mt-10 px-6 py-3 text-lg font-semibold rounded-lg shadow-md mb-4 ${
             analyzing
             ? "bg-gray-400"
             : "bg-transparent border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition"

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { extractPdfText } from '@/utils/pdf-parser';
 
+
 export const runtime = 'nodejs';
 
 console.log("📌 API Route Loaded: /api/pdf-parser");

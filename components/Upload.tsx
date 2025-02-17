@@ -8,7 +8,12 @@ const UploadPage: React.FC = () => {
   const [file, setFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState<boolean>(false);
   const [extractedText, setExtractedText] = useState<string | null>(null);
-  const [analysis, setAnalysis] = useState<string | null>(null);
+  interface AnalysisResult {
+    header: string;
+    responses: any[];
+  }
+  
+  const [analysis, setAnalysis] = useState<AnalysisResult | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [analyzing, setAnalyzing] = useState<boolean>(false);
   const [customPrompt, setCustomPrompt] = useState<string>("");
@@ -102,11 +107,18 @@ const UploadPage: React.FC = () => {
       if (result.error) {
         throw new Error(result.error);
       }
-      const finalAnalysis = `Chunk Count: ${result.chunkCount}, Selected Tokens from top Chunks: ${result.usedTokens}\n\n${result.response}`;
+
+      // Build an object containing the header and responses array.
+      const finalAnalysis = {
+        header: `Chunk Count: ${result.chunkCount}, Selected Tokens from top Chunks: ${result.usedTokens}`,
+        responses: result.responses
+      };
       setAnalysis(finalAnalysis);
       console.log('Analysis result:', finalAnalysis);
+
+    
     } catch (error: any) {
-      setErrorMessage(error.message || 'Analysis failed.');
+      setErrorMessage(error.message || 'An unexpected error occurred during analysis.');
     } finally {
       setAnalyzing(false);
     }
@@ -204,14 +216,29 @@ const UploadPage: React.FC = () => {
         </button>
       )}
   
-      {/* Analysis Result */}
-      {analysis && (
-        <div className="mt-6 p-4 bg-blue-50 border-2 border-blue-300 rounded-lg max-w-2xl">
-          <h2 className="text-lg font-semibold mb-2">Analysis Result:</h2>
-          <p className="text-sm text-gray-700 whitespace-pre-wrap">{analysis}</p>
-        </div>
-      )}
-    </div>
-  )
+{/* Analysis Result */}
+{analysis && analysis.responses && (
+  <div className="mt-6 p-4 bg-blue-50 border-2 border-blue-300 rounded-lg max-w-2xl">
+    <h2 className="text-lg font-semibold mb-2">Analysis Results:</h2>
+    {/* Display the header info */}
+    <p className="mb-4 text-sm text-gray-700">{analysis.header}</p>
+    {analysis.responses.map((item: any, index: number) => (
+      <div key={index} className="mb-4">
+        <p className="text-sm text-gray-700">
+          <strong>Question {index + 1}:</strong> {item.question}
+        </p>
+        <p className="text-sm text-gray-700">
+          <strong>Answer:</strong> {item.answer}
+        </p>
+        <p className="text-xs text-gray-500">
+          <strong>Analysis ID:</strong> {item.analysisId}
+        </p>
+      </div>
+    ))}
+  </div>
+)}
+
+</div>
+);
 }
 export default UploadPage;

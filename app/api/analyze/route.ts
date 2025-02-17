@@ -51,88 +51,100 @@ export async function POST(request: NextRequest) {
     await saveChunks(documentId, chunks, chunkEmbeddings);
     console.log("Chunks and embeddings saved to Supabase.");
 
-    // STEP 4: Embed a fixed query representing our analysis goal.
-    const queryText = "Summarize the paper in one sentence for a college student level.";
-    const queryEmbedding = await embedChunk(queryText);
+    // Define the array of 5 analysis questions.
+const questions = [
+  "Summarize the paper in one sentence for a secondary school student level.",
+  "What is the main finding of the paper?",
+  "What are the limitations of the study?",
+  "What future research directions does the paper suggest?",
+  "How does this paper compare to previous work in the field?"
+];
 
-    // STEP 5: Compute cosine similarity between the query and each chunk.
-    const scoredChunks = chunks.map((chunk, idx) => ({
-      chunk,
-      score: cosineSimilarity(queryEmbedding, chunkEmbeddings[idx]),
-      tokens: approximateTokenCount(chunk)
-    }));
-    // Sort chunks by descending similarity score.
-    scoredChunks.sort((a, b) => b.score - a.score);
+const analysisResults = [];
 
-    // STEP 6: Select the top chunks until we reach our token limit.
-    let selectedContext = "";
-    let totalTokens = 0;
-    for (const { chunk, tokens } of scoredChunks) {
-      if (totalTokens + tokens <= MAX_CONTEXT_TOKENS) {
-        selectedContext += chunk + "\n\n";
-        totalTokens += tokens;
-      }
+// For each question, compute its own embedding and select context.
+for (let i = 0; i < questions.length; i++) {
+  const question = questions[i];
+  
+  // Compute the embedding for this specific question.
+  const questionEmbedding = await embedChunk(question);
+  
+  // Compute cosine similarity between the question and each chunk.
+  const scoredChunksForQuestion = chunks.map((chunk, idx) => ({
+    chunk,
+    score: cosineSimilarity(questionEmbedding, chunkEmbeddings[idx]),
+    tokens: approximateTokenCount(chunk)
+  }));
+  // Sort by descending similarity score.
+  scoredChunksForQuestion.sort((a, b) => b.score - a.score);
+  
+  // Select the top chunks for this question until the token limit is reached.
+  let selectedContextForQuestion = "";
+  let totalTokensForQuestion = 0;
+  for (const { chunk, tokens } of scoredChunksForQuestion) {
+    if (totalTokensForQuestion + tokens <= MAX_CONTEXT_TOKENS) {
+      selectedContextForQuestion += chunk + "\n\n";
+      totalTokensForQuestion += tokens;
     }
-    selectedContext = selectedContext.trim();
-    console.log(`Selected context (${totalTokens} tokens) from ${scoredChunks.length} chunks.`);
-
-    // STEP 7: Build the prompt for the LLM.
-    const messages = [
-      {
-        role: "system",
-        content:
-          "You are a helpful assistant. Provide a one-sentence summary of the following text, aimed at a secondary school student level. The format should be 'Summary: (replace with one sentence summarized text)'"
-      },
-      {
-        role: "user",
-        content: selectedContext
-      }
-    ];
-    console.log("Calling HuggingFace API with messages:", JSON.stringify(messages).length);
-
-    // STEP 8: Call the LLM using HuggingFace chatCompletion.
-    const chatCompletion = await client.chatCompletion({
-      model: "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
-      messages,
-    // max_tokens: 3000
-    });
-
-    const responseMessage = chatCompletion.choices?.[0]?.message?.content;
-    if (!responseMessage) {
-      console.error("No response message returned from HuggingFace API", chatCompletion);
-      return NextResponse.json(
-        { error: "No response from HuggingFace API." },
-        { status: 500 }
-      );
-    }
-
-    // STEP 9: Clean up the response (e.g., remove any unwanted tags).
-    const cleanedResponse = responseMessage
-    .replace(/<\s*think\s*>[\s\S]*?<\/\s*think\s*>/gi, '') // Remove <think>...</think> blocks
-    .replace(/[\s\S]*<\/\s*think\s*>/gi, '') // Remove everything before a closing </think>
-    .trim();
-
-console.log("Received cleaned response:", cleanedResponse);
-
-// Save the analysis answer using our dedicated utility and retrieve the analysis id.
-const analysisId = await saveAnswer(documentId, queryText, cleanedResponse);
-console.log("Analysis answer saved to Supabase with analysis ID:", analysisId);
-
-// Return the analysis result along with metadata.
-return NextResponse.json({
-  response: cleanedResponse,
-  chunkCount: chunks.length,
-  usedTokens: totalTokens,
-  analysisId
-});
-
-
-  } catch (error: any) {
-    console.error("Error in analyze route:", error);
-    return NextResponse.json(
-      { error: error.message || "Analysis failed." },
-      { status: 500 }
-    );
   }
-}
+  selectedContextForQuestion = selectedContextForQuestion.trim();
+  console.log(`For question ${i+1}, selected context (${totalTokensForQuestion} tokens) from ${scoredChunksForQuestion.length} chunks.`);
+  
+  // Build the prompt for the LLM.
+  const messages = [
+    {
+      role: "system",
+      content:
+        "You are a helpful assistant. Provide a one-sentence answer to the following question based on the provided context."
+    },
+    {
+      role: "user",
+      content: `${question}\n\n${selectedContextForQuestion}`
+    }
+  ];
+  console.log(`Calling HuggingFace API for question ${i+1} with prompt length:`, JSON.stringify(messages).length);
+  
+  // Call the LLM for this question.
+  const chatCompletion = await client.chatCompletion({
+    model: "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+    messages,
+    max_tokens: 3000
+  });
+  
+  const responseMessage = chatCompletion.choices?.[0]?.message?.content;
+  if (!responseMessage) {
+    console.error(`No response returned for question ${i + 1}`, chatCompletion);
+    continue;
+  }
+  
+  // Clean up the response.
+  const cleanedResponse = responseMessage
+    .replace(/<\s*think\s*>[\s\S]*?<\/\s*think\s*>/gi, "")
+    .replace(/[\s\S]*<\/\s*think\s*>/gi, "")
+    .trim();
+  console.log(`Received cleaned response for question ${i + 1}:`, cleanedResponse);
+  
+  // Save the analysis answer using our dedicated utility and get the analysis id.
+  const analysisId = await saveAnswer(documentId, i + 1, question, cleanedResponse);
+  console.log(`Analysis answer saved with ID ${analysisId} for question ${i + 1}`);
+  
+  analysisResults.push({
+    question,
+    answer: cleanedResponse,
+    analysisId
+  });
+  }
+  
 
+return NextResponse.json({
+  responses: analysisResults, // an array of { question, answer, analysisId, usedTokens } objects
+  chunkCount: chunks.length,
+});
+} catch (error) {
+  console.error("Error during analysis:", error);
+  return NextResponse.json(
+    { error: "An error occurred during the analysis process." },
+    { status: 500 }
+  );
+}
+}

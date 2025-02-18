@@ -1,6 +1,6 @@
 import axios from "axios";
 import { toast } from "react-hot-toast";
-import { signIn } from "next-auth/react";
+import { supabase } from "@/lib/supabase"; // Ensure you have the Supabase client
 import config from "@/config";
 
 // use this to interact with our own API (/app/api folder) from the front-end side
@@ -20,7 +20,8 @@ apiClient.interceptors.response.use(
       // User not auth, ask to re login
       toast.error("Please login");
       // automatically redirect to /dashboard page after login
-      return signIn(undefined, { callbackUrl: config.auth.callbackUrl });
+      window.location.href = config.auth.callbackUrl; // e.g. '/signin' or your login page URL
+      return Promise.reject(error);
     } else if (error.response?.status === 403) {
       // User not authorized, must subscribe/purchase/pick a plan
       message = "Pick a plan to use this feature";

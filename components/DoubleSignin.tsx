@@ -1,7 +1,7 @@
 "use client";
 
-import { signIn } from "next-auth/react";
 import { useState } from "react";
+import { supabase } from "@/lib/supabase"; // Ensure this is correctly imported
 
 const DoubleSignin = () => {
   const [email, setEmail] = useState("");
@@ -9,21 +9,37 @@ const DoubleSignin = () => {
   const [error, setError] = useState<string | null>(null);
 
   const handleEmailLogin = async () => {
+    if (!email) {
+      setError("Please enter your email");
+      return;
+    }
+
     setLoading(true);
     setError(null);
 
-    const res = await signIn("email", { email, redirect: false });
+    const { error } = await supabase.auth.signInWithOtp({ email });
 
-    if (res?.error) {
-      setError(res.error);
+    if (error) {
+      setError(error.message);
+    } else {
+      alert("Check your email for the magic link!");
     }
 
     setLoading(false);
   };
 
+  const handleGoogleLogin = async () => {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+    });
+
+    if (error) {
+      setError(error.message);
+    }
+  };
+
   return (
     <div className="max-w-md mx-auto bg-white border border-gray-300 p-6 rounded-lg shadow-md">
-
       {/* Email Input */}
       <input
         type="email"
@@ -50,9 +66,9 @@ const DoubleSignin = () => {
 
       {/* Google Login Button */}
       <button
-          onClick={() => signIn("google")}
-          className="w-full flex items-center justify-center border border-gray-400 bg-white text-gray-800 font-semibold py-2 rounded-md shadow-sm hover:shadow-md transition-all duration-200"
-        >
+        onClick={handleGoogleLogin}
+        className="w-full flex items-center justify-center border border-gray-400 bg-white text-gray-800 font-semibold py-2 rounded-md shadow-sm hover:shadow-md transition-all duration-200"
+      >
         {/* Google Logo */}
         <div className="w-5 h-5 mr-2">
           <svg
@@ -71,8 +87,6 @@ const DoubleSignin = () => {
         {/* Button Text */}
         <span className="text-lg">Continue with Google</span>
       </button>
-
-
 
       {error && <p className="text-red-500 mt-4">{error}</p>}
 

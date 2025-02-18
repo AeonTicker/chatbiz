@@ -21,7 +21,6 @@
     "daisyui": "^4.12.23",
     "framer-motion": "^12.4.2",
     "next": "^15.1.5",
-    "next-auth": "^4.24.11",
     "nextjs-toploader": "^3.7.15",
     "nodemailer": "^6.10.0",
     "openai": "^4.83.0",

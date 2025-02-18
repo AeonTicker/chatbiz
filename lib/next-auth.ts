@@ -36,14 +36,12 @@ export const authOptions: NextAuthOptions = {
   ],
   adapter: SupabaseAdapter({
     url: process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    secret: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    secret: process.env.SUPABASE_SERVICE_ROLE_KEY!, // Use service role key for secure DB operations
   }),
   callbacks: {
     session: async ({ session, token }) => {
-      if (session?.user) {
-        if (token.sub) {
-          session.user.id = token.sub;
-        }
+      if (session?.user && token.sub) {
+        session.user.id = token.sub;
       }
       return session;
     },

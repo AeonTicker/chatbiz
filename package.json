@@ -23,6 +23,7 @@
     "next": "^15.1.5",
     "next-auth": "^4.24.11",
     "nextjs-toploader": "^3.7.15",
+    "nodemailer": "^6.10.0",
     "openai": "^4.83.0",
     "pdf-parse": "github:iamh2o/pdf-parse#1.1.3",
     "react": "^19.0.0",

@@ -31,15 +31,16 @@ const ButtonSignin = ({
 
   const handleClick = async () => {
     if (user) {
+      // If already signed in, navigate to the callback URL.
       router.push(config.auth.callbackUrl);
     } else {
+      // Trigger OAuth sign-in with Google.
       const { data, error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
           redirectTo: config.auth.callbackUrl,
         },
       });
-
       if (error) {
         console.error("Google Sign-in Error:", error.message);
       }
@@ -73,8 +74,8 @@ const ButtonSignin = ({
 
   return (
     <button
-      className={`btn ${extraStyle ? extraStyle : ""}`}
-      onClick={handleClick}
+    className={`btn bg-gradient-to-r from-green-400 to-blue-500 text-white text-lg font-semibold py-2 rounded-md hover:opacity-90 transition-all duration-200 ${extraStyle ? extraStyle : ""}`}
+    onClick={handleClick}
     >
       {text}
     </button>

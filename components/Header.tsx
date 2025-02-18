@@ -28,8 +28,8 @@ const links: {
   },
 ];
 
-// Eliminated signin for now
-// const cta: JSX.Element = <ButtonSignin extraStyle="btn-primary" />;
+// Signin
+const cta: JSX.Element = <ButtonSignin extraStyle="btn-primary" />;
 
 // A header with a logo on the left, links in the center (like Pricing, etc...), and a CTA (like Get Started or Login) on the right.
 // The header is responsive, and on mobile, the links are hidden behind a burger button.
@@ -106,11 +106,12 @@ const Header = () => {
           ))}
         </div>
 
-        {/* CTA on large screens */}
+        {/* CTA on large screens , removed <ThemeToggle /> */}
         <div className="hidden lg:flex lg:justify-end lg:flex-1 lg:items-center space-x-4">
-          <ThemeToggle /> {/* Theme Switcher */}
+          <ButtonSignin />
           {/* {cta} */}
         </div>
+        
 
       </nav>
 

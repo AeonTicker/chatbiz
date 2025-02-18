@@ -54,10 +54,17 @@ export async function POST(request: NextRequest) {
     // Define the array of 5 analysis questions.
 const questions = [
   "Summarize the paper in one sentence for a secondary school student level.",
-  "What is the main finding of the paper?",
-  "What are the limitations of the study?",
-  "What future research directions does the paper suggest?",
-  "How does this paper compare to previous work in the field?"
+  "How viable is the intellectual property (IP) for this technology? Assess its patentability, the freedom-to-operate given existing IP, and the overall strength and protectability of the IP.",
+  "What is the market potential of this technology? Please estimate the addressable market size and growth, discuss its competitive advantage, and explain how it meets a pressing customer need.",
+//  "How well does this technology align with the institution's goals? Evaluate its mission fit and its potential impact on sustainability, health, equity, or other priority areas.",
+  "What is the scalability and commercial feasibility of this technology? Consider its potential for mass production, the cost and complexity of development, and any regulatory challenges it might face.",
+  "How does this technology differentiate itself from competitors? Analyze its technical superiority, barriers to entry, and whether it has platform potential for multiple applications.",
+  "What are the development risks and associated costs for this technology? Discuss the likelihood of technical failure, the estimated funding required, and the expected time to market.",
+  "How capable is the research team behind this technology? Evaluate the team's expertise, commitment, and the availability of external advisors or industry partners.",
+  "What is the potential for partnerships in bringing this technology to market? Identify possible licensees, industry collaborators, or investors, and explain why the technology is attractive to them.",
+  "What is the societal and environmental impact of this technology? Assess its ability to solve critical societal challenges and its environmental footprint regarding sustainable innovation.",
+//  "What is the revenue and licensing potential of this technology? Estimate its potential to generate recurring revenue through licensing or spin-offs and the overall strength of its IP portfolio.",
+//  "What regulatory and ethical challenges could impact the commercialization of this technology? Evaluate the current regulatory landscape and discuss how the technology adheres to ethical standards and access.",
 ];
 
 const analysisResults = [];

@@ -9,6 +9,9 @@ import ButtonSignin from "./ButtonSignin";
 import ThemeToggle from "./ThemeToggle";
 import logo from "@/app/icon.png";
 import config from "@/config";
+import { useAuth } from "@/hooks/useAuth";
+import ButtonAccount from "./ButtonAccount"; // ✅ Import User Account Button
+
 
 const links: {
   href: string;
@@ -36,6 +39,7 @@ const cta: JSX.Element = <ButtonSignin extraStyle="btn-primary" />;
 const Header = () => {
   const searchParams = useSearchParams();
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  const { user } = useAuth(); // ✅ Now inside the component
 
   // setIsOpen(false) when the route changes (i.e: when the user clicks on a link on mobile)
   useEffect(() => {
@@ -108,9 +112,9 @@ const Header = () => {
 
         {/* CTA on large screens , removed <ThemeToggle /> */}
         <div className="hidden lg:flex lg:justify-end lg:flex-1 lg:items-center space-x-4">
-          <ButtonSignin />
-          {/* {cta} */}
+          {user ? <ButtonAccount /> : <ButtonSignin />}
         </div>
+
         
 
       </nav>
@@ -182,8 +186,8 @@ const Header = () => {
             <div className="divider"></div>
             {/* Your CTA on small screens */}
             <div className="flex flex-col items-start space-y-4">
-              <ThemeToggle /> {/* Theme Switcher */}
-            {/* {cta} */}
+            <ThemeToggle /> {/* Theme Switcher */}
+            {user ? <ButtonAccount /> : <ButtonSignin />}
             </div>
           </div>
         </div>

@@ -17,8 +17,13 @@ const DoubleSignin = () => {
     setLoading(true);
     setError(null);
 
-    const { error } = await supabase.auth.signInWithOtp({ email });
-
+    const { error } = await supabase.auth.signInWithOtp({
+      email,
+      options: {
+        shouldCreateUser: true, // ✅ Ensure users can sign up
+      },
+    });
+    
     if (error) {
       setError(error.message);
     } else {
@@ -31,12 +36,15 @@ const DoubleSignin = () => {
   const handleGoogleLogin = async () => {
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
+      options: {
+        redirectTo: window.location.origin, // ✅ Ensure correct redirect URL
+      },
     });
-
+  
     if (error) {
       setError(error.message);
     }
-  };
+  };  
 
   return (
     <div className="max-w-md mx-auto bg-white border border-gray-300 p-6 rounded-lg shadow-md">

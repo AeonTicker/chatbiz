@@ -2,40 +2,36 @@
 
 import { ReactNode, useEffect, useState } from "react";
 import { Inter } from "next/font/google";
-import { Viewport } from "next";
-import { getSEOTags } from "@/lib/seo";
 import ClientLayout from "@/components/LayoutClient";
-import config from "@/config";
+import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
+import { SessionContextProvider } from "@supabase/auth-helpers-react";
 import "./globals.css";
 
 const font = Inter({ subsets: ["latin"] });
 
-//  viewport giving error so it was removed
-// export const viewport: Viewport = {
-//	themeColor: config.colors.main,
-//	width: "device-width",
-//	initialScale: 1,
-//};
-
-// removed export const metadata = getSEOTags();
-
 export default function RootLayout({ children }: { children: ReactNode }) {
-	// 🔹 State to store the theme
-	const [theme, setTheme] = useState<string>("light");
+  // 🔹 Initialize Supabase client
+  const supabase = createClientComponentClient();
 
-	// 🔹 Ensure theme is set correctly on mount
-	useEffect(() => {
-		const storedTheme = localStorage.getItem("theme") || "light";
-		setTheme(storedTheme);
-		document.documentElement.setAttribute("data-theme", storedTheme);
-	}, []);
+  // 🔹 State to store the theme
+  const [theme, setTheme] = useState<string>("light");
 
-	return (
-		<html lang="en" data-theme={theme} className={font.className}>
-			<body>
-				{/* ClientLayout contains wrappers (e.g., chat support, toasts, tooltips) */}
-				<ClientLayout>{children}</ClientLayout>
-			</body>
-		</html>
-	);
+  // 🔹 Ensure theme is set correctly on mount & updates dynamically
+  useEffect(() => {
+    const storedTheme = localStorage.getItem("theme") || "light";
+    setTheme(storedTheme);
+    document.documentElement.setAttribute("data-theme", storedTheme);
+  }, [theme]); // ✅ Add dependency to trigger re-renders on change
+
+  return (
+    <html lang="en" data-theme={theme} className={font.className}>
+      <body>
+        {/* ✅ Supabase Session Provider ensures authentication state persists */}
+        <SessionContextProvider supabaseClient={supabase}>
+          {/* ✅ ClientLayout handles wrappers like tooltips, toasts, etc. */}
+          <ClientLayout>{children}</ClientLayout>
+        </SessionContextProvider>
+      </body>
+    </html>
+  );
 }

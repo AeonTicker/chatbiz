@@ -3,22 +3,19 @@
 
 import { useState } from "react";
 import { Popover, Transition } from "@headlessui/react";
-import { useSession, signOut } from "next-auth/react";
+import { useAuth } from "@/hooks/useAuth"; // ✅ Replace NextAuth with Supabase
+import { supabase } from "@/lib/supabase"; // ✅ Import Supabase client
 import apiClient from "@/lib/api";
 
-// A button to show user some account actions
-//  1. Billing: open a Stripe Customer Portal to manage their billing (cancel subscription, update payment method, etc.).
-//     You have to manually activate the Customer Portal in your Stripe Dashboard (https://dashboard.stripe.com/test/settings/billing/portal)
-//     This is only available if the customer has a customerId (they made a purchase previously)
-//  2. Logout: sign out and go back to homepage
-// See more at https://shipfa.st/docs/components/buttonAccount
 const ButtonAccount = () => {
-  const { data: session, status } = useSession();
+  const { user } = useAuth(); // ✅ Get user from Supabase session
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  const handleSignOut = () => {
-    signOut({ callbackUrl: "/" });
+  const handleSignOut = async () => {
+    await supabase.auth.signOut();
+    window.location.href = "/"; // Redirect after logout
   };
+
   const handleBilling = async () => {
     setIsLoading(true);
 
@@ -29,9 +26,7 @@ const ButtonAccount = () => {
           returnUrl: window.location.href,
         }
       );
-      const { url } = data;
-
-      window.location.href = url;
+      window.location.href = data.url;
     } catch (e) {
       console.error(e);
     }
@@ -39,32 +34,27 @@ const ButtonAccount = () => {
     setIsLoading(false);
   };
 
-  // Don't show anything if not authenticated (we don't have any info about the user)
-  if (status === "unauthenticated") return null;
+  // ✅ If user is not logged in, don't show anything
+  if (!user) return null;
 
   return (
     <Popover className="relative z-10">
       {({ open }) => (
         <>
-          <Popover.Button className="btn">
-            {session?.user?.image ? (
+          <Popover.Button className="btn flex items-center gap-2">
+            {user?.user_metadata?.avatar_url ? (
               <img
-                src={session?.user?.image}
-                alt={session?.user?.name || "Account"}
+                src={user?.user_metadata?.avatar_url}
+                alt={user?.user_metadata?.full_name || "Account"}
                 className="w-6 h-6 rounded-full shrink-0"
                 referrerPolicy="no-referrer"
-                width={24}
-                height={24}
               />
             ) : (
-              <span className="w-6 h-6 bg-base-300 flex justify-center items-center rounded-full shrink-0">
-                {session?.user?.name?.charAt(0) ||
-                  session?.user?.email?.charAt(0)}
+              <span className="w-6 h-6 bg-gray-400 flex justify-center items-center rounded-full text-white">
+                {user?.user_metadata?.full_name?.charAt(0) || user?.email?.charAt(0)}
               </span>
             )}
-
-            {session?.user?.name || "Account"}
-
+            {user?.user_metadata?.full_name || user?.email || "Account"}
             {isLoading ? (
               <span className="loading loading-spinner loading-xs"></span>
             ) : (
@@ -72,9 +62,7 @@ const ButtonAccount = () => {
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 20 20"
                 fill="currentColor"
-                className={`w-5 h-5 duration-200 opacity-50 ${
-                  open ? "transform rotate-180 " : ""
-                }`}
+                className={`w-5 h-5 duration-200 opacity-50 ${open ? "transform rotate-180 " : ""}`}
               >
                 <path
                   fillRule="evenodd"
@@ -93,10 +81,10 @@ const ButtonAccount = () => {
             leaveTo="transform scale-95 opacity-0"
           >
             <Popover.Panel className="absolute left-0 z-10 mt-3 w-screen max-w-[16rem] transform">
-              <div className="overflow-hidden rounded-xl shadow-xl ring-1 ring-base-content ring-opacity-5 bg-base-100 p-1">
+              <div className="overflow-hidden rounded-xl shadow-xl ring-1 ring-gray-300 ring-opacity-5 bg-white p-1">
                 <div className="space-y-0.5 text-sm">
                   <button
-                    className="flex items-center gap-2 hover:bg-base-300 duration-200 py-1.5 px-4 w-full rounded-lg font-medium"
+                    className="flex items-center gap-2 hover:bg-gray-200 duration-200 py-1.5 px-4 w-full rounded-lg font-medium"
                     onClick={handleBilling}
                   >
                     <svg
@@ -114,7 +102,7 @@ const ButtonAccount = () => {
                     Billing
                   </button>
                   <button
-                    className="flex items-center gap-2 hover:bg-error/20 hover:text-error duration-200 py-1.5 px-4 w-full rounded-lg font-medium"
+                    className="flex items-center gap-2 hover:bg-red-100 hover:text-red-600 duration-200 py-1.5 px-4 w-full rounded-lg font-medium"
                     onClick={handleSignOut}
                   >
                     <svg

@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
 import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
+import { User } from "@supabase/supabase-js"; // ✅ Import the correct User type
 
 export const useAuth = () => {
   const supabase = createClientComponentClient();
-  const [user, setUser] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState<User | null>(null); // ✅ Strongly typed user state
+  const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -15,7 +16,7 @@ export const useAuth = () => {
         setUser(null);
       } else {
         console.log("Fetched session:", data);
-        setUser(data?.session?.user || null);
+        setUser(data?.session?.user || null); // ✅ Safe assignment
       }
 
       setLoading(false);
@@ -36,5 +37,5 @@ export const useAuth = () => {
     };
   }, []);
 
-  return { user, loading };
+  return { user, loading, setUser };
 };

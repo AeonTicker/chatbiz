@@ -1,7 +1,6 @@
 import { Suspense } from 'react'
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import HeroLogin from "@/components/HeroLogin";
 import DoubleSignin from '@/components/DoubleSignin';
 
 export default function Home() {

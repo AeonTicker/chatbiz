@@ -21,6 +21,7 @@ const DoubleSignin = () => {
       email,
       options: {
         shouldCreateUser: true, // ✅ Ensure users can sign up
+        emailRedirectTo: `${window.location.origin}/dashboard`, // ✅ Ensure correct redirect URL
       },
     });
     
@@ -37,7 +38,7 @@ const DoubleSignin = () => {
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: window.location.origin, // ✅ Ensure correct redirect URL
+        redirectTo: `${window.location.origin}/dashboard`, // ✅ Ensure correct redirect URL
       },
     });
   

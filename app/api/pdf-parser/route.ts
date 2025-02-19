@@ -20,7 +20,7 @@ export async function POST(req: Request) {
     
     const file = formData.get('file');
 
-    if (!file || typeof (file as any).arrayBuffer !== 'function') {
+    if (!file || !(file instanceof File)) {
       console.error("🚨 No valid file uploaded");
       return NextResponse.json({ error: 'No valid file uploaded' }, { status: 400 });
     }

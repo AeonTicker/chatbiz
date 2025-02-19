@@ -1,21 +1,37 @@
-import axios from 'axios';
+import axios from "axios";
 
-// Use this if you want to make a call to OpenAI GPT-4 for instance. userId is used to identify the user on openAI side.
+// Define the type for a single chat message
+interface ChatMessage {
+  role: "system" | "user" | "assistant";
+  content: string;
+}
+
+// Define the expected response structure from OpenAI
+interface OpenAIResponse {
+  choices: { message: { content: string } }[];
+  usage?: {
+    total_tokens: number;
+    prompt_tokens: number;
+    completion_tokens: number;
+  };
+}
+
+// Function to call OpenAI API
 export const sendOpenAi = async (
-  messages: any[], // TODO: type this
+  messages: ChatMessage[], // ✅ Typed messages array
   userId: number,
   max = 100,
   temp = 1
-) => {
-  const url = 'https://api.openai.com/v1/chat/completions';
+): Promise<string | null> => {
+  const url = "https://api.openai.com/v1/chat/completions";
 
-  console.log('Ask GPT >>>');
-  messages.map((m) =>
-    console.log(' - ' + m.role.toUpperCase() + ': ' + m.content)
+  console.log("Ask GPT >>>");
+  messages.forEach((m) =>
+    console.log(" - " + m.role.toUpperCase() + ": " + m.content)
   );
 
   const body = JSON.stringify({
-    model: 'gpt-4',
+    model: "gpt-4",
     messages,
     max_tokens: max,
     temperature: temp,
@@ -25,31 +41,31 @@ export const sendOpenAi = async (
   const options = {
     headers: {
       Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
   };
 
   try {
-    const res = await axios.post(url, body, options);
+    const res = await axios.post<OpenAIResponse>(url, body, options); // ✅ Typed Axios response
 
-    const answer = (res.data as any).choices[0].message.content;
-    const usage = res?.data?.usage;
+    const answer = res.data.choices[0].message.content;
+    const usage = res.data.usage;
 
-    console.log('>>> ' + answer);
+    console.log(">>> " + answer);
     console.log(
-      'TOKENS USED: ' +
+      "TOKENS USED: " +
         usage?.total_tokens +
-        ' (prompt: ' +
+        " (prompt: " +
         usage?.prompt_tokens +
-        ' / response: ' +
+        " / response: " +
         usage?.completion_tokens +
-        ')'
+        ")"
     );
-    console.log('\n');
+    console.log("\n");
 
     return answer;
-  } catch (e) {
-    console.error('GPT Error: ' + e?.response?.status, e?.response?.data);
+  } catch (e: any) {
+    console.error("GPT Error: " + e?.response?.status, e?.response?.data);
     return null;
   }
 };

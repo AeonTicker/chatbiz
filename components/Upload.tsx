@@ -10,7 +10,7 @@ const UploadPage: React.FC = () => {
   const [extractedText, setExtractedText] = useState<string | null>(null);
   interface AnalysisResult {
     header: string;
-    responses: any[];
+    responses: { question: string; answer: string; analysisId: string }[];
   }
   
   const [analysis, setAnalysis] = useState<AnalysisResult | null>(null);
@@ -78,8 +78,8 @@ const UploadPage: React.FC = () => {
       
       setDocumentId(documentData[0].id);
       console.log('Document saved in database.');
-    } catch (error: any) {
-      setErrorMessage(error.message || 'An unexpected error occurred.');
+    } catch (error: unknown) {
+      setErrorMessage((error as Error).message || 'An unexpected error occurred.');
     } finally {
       setUploading(false);
     }
@@ -222,7 +222,7 @@ const UploadPage: React.FC = () => {
     <h2 className="text-lg font-semibold mb-2">Analysis Results:</h2>
     {/* Display the header info */}
     <p className="mb-4 text-sm text-gray-700">{analysis.header}</p>
-    {analysis.responses.map((item: any, index: number) => (
+    {analysis.responses.map((item, index) => (
       <div key={index} className="mb-4">
         <p className="text-sm text-gray-700">
           <strong>Question {index + 1}:</strong> {item.question}

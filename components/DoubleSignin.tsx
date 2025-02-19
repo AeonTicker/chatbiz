@@ -99,7 +99,7 @@ const DoubleSignin = () => {
       {error && <p className="text-red-500 mt-4">{error}</p>}
 
       <p className="text-gray-700 text-center mt-4">
-        If you already have an account, we'll log you in.
+        If you already have an account, we&apos;ll log you in.
       </p>
     </div>
   );

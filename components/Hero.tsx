@@ -25,7 +25,7 @@ const Hero = () => {
           Get the best science out the drawer, fast.
         </h1>
         <p className="text-lg opacity-80 leading-relaxed">
-          An autonomous AI agent powered by DeepSeek's R1 model, analyzing scientific papers 
+          An autonomous AI agent powered by DeepSeek&apos;s R1 model, analyzing scientific papers 
           for technology readiness and market potential 🧬🤖🔬
         </p>
         <button className="btn btn-primary btn-wide">

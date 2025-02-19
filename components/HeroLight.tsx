@@ -11,7 +11,7 @@ const HeroLight = () => {
       Bring tech to market, faster
       </h1>
       <p className="text-2xl opacity-80 leading-relaxed">
-        AI powered by DeepSeek's R1 model, <br /> analyzing scientific papers for technology readiness and market potential 🧬🤖🔬
+        AI powered by DeepSeek&apos;s R1 model, <br /> analyzing scientific papers for technology readiness and market potential 🧬🤖🔬
       </p>
 
       {/* Wrapped in a div to maintain proper width and prevent layout shifts */}

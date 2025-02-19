@@ -173,12 +173,14 @@ const UploadPage: React.FC = () => {
     <button
     onClick={handleUpload}
     disabled={uploading}
-    className={`mt-6 px-6 py-3 text-lg font-semibold text-white rounded-lg shadow-md ${
+
+
+    className={`mt-6 px-6 py-3 text-lg font-semibold text-white rounded-md shadow-md ${
         uploading
         ? "bg-gray-400"
         : extractedText
-        ? "bg-blue-400"
-         : "bg-blue-600 hover:bg-blue-700 transition"
+        ? "bg-gradient-to-r from-green-300 to-blue-400 transition-all duration-200 opacity-60"
+        : "bg-gradient-to-r from-green-400 to-blue-500 transition-all duration-200"
       }`}
     >
     {uploading ? "Uploading..." : "Upload and Read Text"}
@@ -208,11 +210,14 @@ const UploadPage: React.FC = () => {
         <button
           onClick={handleAnalyze}
           disabled={analyzing}
-          className={`mt-10 px-6 py-3 text-lg font-semibold rounded-lg shadow-md mb-4 ${
+          className={`mt-10 px-6 py-3 text-lg text-white font-semibold rounded-lg shadow-md mb-4 ${
             analyzing
             ? "bg-gray-400"
-            : "bg-transparent border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition"
+            : "bg-gradient-to-r from-green-400 to-blue-500 transition-all duration-200 hover:shadow-lg"
           }`}
+
+  
+ 
         >
           {analyzing ? "Analyzing..." : "Analyze Document"}
         </button>

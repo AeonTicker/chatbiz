@@ -32,7 +32,7 @@ export default function Dashboard() {
       <Suspense>
         <Header />
       </Suspense>
-      <main className="container mx-auto px-4 py-8">
+      <main className="bg-white container mx-auto px-4 py-8">
         <h1 className="text-3xl font-bold text-center mb-6">Dashboard</h1>
         <Upload />
       </main>

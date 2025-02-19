@@ -64,8 +64,10 @@ export const sendOpenAi = async (
     console.log("\n");
 
     return answer;
-  } catch (e: any) {
-    console.error("GPT Error: " + e?.response?.status, e?.response?.data);
+  }   catch (e) {
+    const error = e as Error & { response?: { status?: number; data?: any } };
+    console.error("GPT Error:", error.response?.status || error.message, error.response?.data || "");
     return null;
   }
+
 };

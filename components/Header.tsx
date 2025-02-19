@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import type { JSX } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -12,6 +11,7 @@ import { useAuth } from "@/hooks/useAuth";
 import ButtonSignin from "./ButtonSignin";
 import ButtonAccount from "./ButtonAccount"; // ✅ Import User Account Button
 
+// import type { JSX } from "react";
 
 const links: {
   href: string;
@@ -39,8 +39,7 @@ const links: {
 const Header = () => {
   const searchParams = useSearchParams();
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const { user, loading } = useAuth();
-  const [currentUser, setCurrentUser] = useState<unknown>(null);
+  const { user, loading } = useAuth(); // ✅ Using user from useAuth()
 
 
   // setIsOpen(false) when the route changes (i.e: when the user clicks on a link on mobile)
@@ -114,7 +113,7 @@ const Header = () => {
 
         {/* CTA on large screens , removed <ThemeToggle /> */}
         <div className="hidden lg:flex lg:justify-end lg:flex-1 lg:items-center space-x-4">
-          {loading ? null : currentUser ? <ButtonAccount /> : <ButtonSignin />}
+          {loading ? null : user ? <ButtonAccount /> : <ButtonSignin />}
 
         </div>
 
@@ -190,7 +189,7 @@ const Header = () => {
             {/* Your CTA on small screens */}
             <div className="flex flex-col items-start space-y-4">
             <ThemeToggle /> {/* Theme Switcher */}
-            {loading ? null : currentUser ? <ButtonAccount /> : <ButtonSignin />}
+            {loading ? null : user ? <ButtonAccount /> : <ButtonSignin />}
 
             </div>
           </div>

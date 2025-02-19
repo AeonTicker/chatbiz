@@ -16,7 +16,8 @@ const UploadPage: React.FC = () => {
   const [analysis, setAnalysis] = useState<AnalysisResult | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [analyzing, setAnalyzing] = useState<boolean>(false);
-  const [customPrompt, setCustomPrompt] = useState<string>("");
+  // const [customPrompt, setCustomPrompt] = useState<string>("");
+
   // Add at the top with your other state hooks:
   const [documentId, setDocumentId] = useState<string | null>(null);
 
@@ -100,7 +101,7 @@ const UploadPage: React.FC = () => {
         body: JSON.stringify({
           documentId,
           content: extractedText,
-          customPrompt: customPrompt
+          // customPrompt: customPrompt
         })
       });
       const result = await response.json();
@@ -117,8 +118,9 @@ const UploadPage: React.FC = () => {
       console.log('Analysis result:', finalAnalysis);
 
     
-    } catch (error: any) {
-      setErrorMessage(error.message || 'An unexpected error occurred during analysis.');
+    } catch (error) {
+      const err = error as Error;  // Explicitly tell TypeScript it's an Error object
+      setErrorMessage(err.message || "An unexpected error occurred during analysis."); 
     } finally {
       setAnalyzing(false);
     }

@@ -7,7 +7,7 @@ const HeroLogin = () => {
       <div className="flex flex-col gap-10 lg:gap-14 items-center justify-center text-center lg:text-left lg:items-start ml-14">
 
         <h1 className="font-extrabold text-4xl lg:text-6xl tracking-tight md:-mb-4">
-        Find tech with market potential, faster
+        Bring tech to market, faster
         </h1>
         <p className="text-2xl opacity-80 leading-relaxed">
           AI powered by DeepSeek, analyzing scientific papers for technology readiness and market potential 🧬🤖🔬

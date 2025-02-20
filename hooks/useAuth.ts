@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
 import { User } from "@supabase/supabase-js"; // ✅ Import the correct User type
 
+
 export const useAuth = () => {
   const supabase = createClientComponentClient();
   const [user, setUser] = useState<User | null>(null); // ✅ Strongly typed user state

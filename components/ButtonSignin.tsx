@@ -37,7 +37,7 @@ const ButtonSignin = ({
   if (user) {
     return (
       <Link
-        href={config.auth.callbackUrl}
+        href="/dashboard"
         className={`flex items-center gap-2 px-4 py-2 border rounded-lg text-gray-800 bg-gray-200 hover:bg-gray-300 transition-all duration-200 ${extraStyle ? extraStyle : ""}`}
       >
         {user?.user_metadata?.avatar_url ? (

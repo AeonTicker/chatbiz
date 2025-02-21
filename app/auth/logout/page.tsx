@@ -20,7 +20,7 @@ const Logout = () => {
 
     setUser(null); // ✅ Clear auth state
     router.refresh(); // ✅ Refresh state
-    router.push("/auth/login"); // ✅ Redirect
+    router.push("/"); // ✅ Redirect
   };
 
   return (

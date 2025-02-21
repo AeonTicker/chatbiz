@@ -10,6 +10,7 @@ import config from "@/config";
 import { useAuth } from "@/hooks/useAuth";
 import ButtonSignin from "./ButtonSignin";
 import ButtonAccount from "./ButtonAccount"; // ✅ Import User Account Button
+import ButtonDashboard from "./ButtonDashboard";
 
 // import type { JSX } from "react";
 
@@ -113,6 +114,7 @@ const Header = () => {
 
         {/* CTA on large screens , removed <ThemeToggle /> */}
         <div className="hidden lg:flex lg:justify-end lg:flex-1 lg:items-center space-x-4">
+          <ButtonDashboard /> {/* ✅ New Dashboard Button */}
           {loading ? null : user ? <ButtonAccount /> : <ButtonSignin />}
 
         </div>
@@ -190,7 +192,7 @@ const Header = () => {
             <div className="flex flex-col items-start space-y-4">
             <ThemeToggle /> {/* Theme Switcher */}
             {loading ? null : user ? <ButtonAccount /> : <ButtonSignin />}
-
+            <ButtonDashboard /> {/* ✅ New Dashboard Button */}
             </div>
           </div>
         </div>

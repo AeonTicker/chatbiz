@@ -1,25 +1,39 @@
 "use client";
 
-import { useEffect, Suspense } from "react";
+import { useEffect, Suspense, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useAuth } from "@/hooks/useAuth"; // ✅ Corrected import path
+import { useAuth } from "@/hooks/useAuth"; 
 import Header from "@/components/Header";
 import Upload from "@/components/Upload";
 import Footer from "@/components/Footer";
+import { supabase } from "@/lib/supabase"; // Ensure this is imported
 
 export default function Dashboard() {
   const { user, loading } = useAuth();
   const router = useRouter();
+  const [sessionChecked, setSessionChecked] = useState(false); // ✅ Track session check
 
-  // ✅ Delay redirect until loading is complete
   useEffect(() => {
-    if (!loading && !user) {
-      router.push("/auth/login");
-    }
+    const checkSession = async () => {
+      if (!loading) {
+        if (!user) {
+          // 🔹 Check session manually if `useAuth` didn't set it
+          const { data } = await supabase.auth.getSession();
+          if (!data?.session) {
+            router.push("/auth/login");
+          } else {
+            console.log("✅ Session found via Supabase:", data.session);
+          }
+        }
+        setSessionChecked(true);
+      }
+    };
+
+    checkSession();
   }, [user, loading, router]);
 
-  // ✅ Show a loading state while checking auth
-  if (loading || (!user && typeof window !== "undefined")) {
+  // ✅ Ensure session check is complete before rendering
+  if (loading || (!sessionChecked && typeof window !== "undefined")) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <p className="text-lg font-semibold">Loading...</p>

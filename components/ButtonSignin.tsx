@@ -28,18 +28,8 @@ const ButtonSignin = ({
       return;
     }
 
-    setLoading(true);
-
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: config.auth.callbackUrl },
-    });
-
-    if (error) {
-      console.error("Google Sign-in Error:", error.message);
-    }
-
-    setLoading(false);
+    // ✅ Instead of signing in, just redirect to the homepage
+    router.push("/auth/callback");
   };
 
   if (user) {

@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { createClient } from "@/utils/supabase/client"; // ✅ Correct import
-
+import { useRouter } from "next/navigation"; // ✅ Import router
 
 
 const UploadPage: React.FC = () => {
@@ -22,6 +22,8 @@ const UploadPage: React.FC = () => {
   // Add at the top with your other state hooks:
   const [documentId, setDocumentId] = useState<string | null>(null);
 
+  const router = useRouter(); // ✅ Initialize router
+
 
   // Handle file selection
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -34,6 +36,14 @@ const UploadPage: React.FC = () => {
 
   // Upload the PDF to Supabase Storage and extract text via the API
   const handleUpload = async () => {
+    const supabase = createClient();
+
+      // ✅ Check if the user is authenticated
+      const { data, error } = await supabase.auth.getUser();
+      if (error || !data?.user) {
+        router.push("/auth/callback"); // ✅ Redirect to homepage if not logged in
+        return;
+  }  
     if (!file) {
       setErrorMessage('Please select a PDF file to upload.');
       return;

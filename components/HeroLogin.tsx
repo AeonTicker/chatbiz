@@ -1,6 +1,7 @@
 import TestimonialsAvatars from "./TestimonialsAvatars";
 import DoubleSignin from "./DoubleSignin";
 
+
 const HeroLogin = () => {
   return (
       <section className="w-full h-[80vh] bg-white text-base-content flex flex-col lg:flex-row items-center justify-center gap-16 lg:gap-20 px-8 py-8 lg:py-20">

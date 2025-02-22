@@ -13,12 +13,19 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HeroLogin from "@/components/HeroLogin";
 import Upload from "@/components/Upload";
+import { createClient } from "@/utils/supabase/server";
 
-export default function Home() {
+export default async function Home() {
+  const supabase = await createClient()
+
+  const { data } = await supabase.auth.getUser()
+  const user = data?.user ?? null; // ✅ Ensure user is either a valid object or null
+
+  
   return (
     <>
       <Suspense>
-        <Header user={{}} />
+        <Header user={user} /> {/* ✅ Pass actual user state */}
       </Suspense>
       <main>
         <HeroLogin />

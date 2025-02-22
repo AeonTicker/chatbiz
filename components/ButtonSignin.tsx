@@ -10,7 +10,7 @@ import config from "../config";
 const ButtonSignin = ({
   text = "Get started",
   extraStyle,
-  user,
+  user = null, // ✅ Default to null
 }: {
   text?: string;
   extraStyle?: string;

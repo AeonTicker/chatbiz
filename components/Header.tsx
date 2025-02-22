@@ -45,6 +45,8 @@ const Header = ({ user }: { user: any }) => {
     setIsOpen(false);
   }, [searchParams]);
 
+  console.log("Header user state:", user);
+  
   return (
     <header className="bg-base-100 text-base-content transition-colors">
       <nav
@@ -112,8 +114,8 @@ const Header = ({ user }: { user: any }) => {
         {/* CTA on large screens , removed <ThemeToggle /> */}
         <div className="hidden lg:flex lg:justify-end lg:flex-1 lg:items-center space-x-4">
           <ButtonDashboard user={user} /> {/* ✅ New Dashboard Button */}
-          {user ? <ButtonAccount user={user} /> : <ButtonSignin user={user} />}
-
+          {user ? <ButtonAccount user={user} /> : <ButtonSignin user={user} />} {/* ✅ Pass user */}
+  
 
         </div>
 
@@ -188,7 +190,7 @@ const Header = ({ user }: { user: any }) => {
             <div className="divider"></div>
             {/* Your CTA on small screens */}
             <div className="flex flex-col items-start space-y-4">
-            {user ? <ButtonAccount user={user} /> : <ButtonSignin user={user} />}
+            {user ? <ButtonAccount user={user} /> : <ButtonSignin user={user} />} {/* ✅ Pass user */}
             <ButtonDashboard user={user} /> {/* ✅ New Dashboard Button */}
             </div>
           </div>

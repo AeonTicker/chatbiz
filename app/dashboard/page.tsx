@@ -15,10 +15,11 @@ export default async function PrivatePage() {
     redirect('/')
   }
   
+  
   return (
     <main className ="bg-white">
       <Suspense>
-        <Header user={{}} />
+        <Header user={data.user} /> {/* ✅ Pass `user` to Header */}
       </Suspense>
       <main>
         <UserDisplay user={data.user} />

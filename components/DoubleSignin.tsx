@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createClient } from "@/utils/supabase/client"; // Ensure this is correctly imported
 
 const DoubleSignin = () => {
@@ -8,6 +8,11 @@ const DoubleSignin = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const supabase = createClient(); // ✅ Use client-side Supabase
+  const emailInputRef = useRef<HTMLInputElement>(null); // ✅ Create ref for input
+
+  useEffect(() => {
+    emailInputRef.current?.focus(); // ✅ Auto-focus when component mounts
+  }, []);
 
   const handleEmailLogin = async () => {
     if (!email) {
@@ -52,6 +57,7 @@ const DoubleSignin = () => {
     <div className="max-w-md mx-auto bg-white border border-gray-300 p-6 rounded-lg shadow-md">
       {/* Email Input */}
       <input
+        ref={emailInputRef} // ✅ Attach ref to input
         type="email"
         placeholder="Type your email..."
         value={email}

@@ -5,8 +5,9 @@ import { useState } from "react";
 import { Popover, Transition } from "@headlessui/react";
 import { createClient } from "@/utils/supabase/client"; // ✅ Use Supabase client
 import apiClient from "@/lib/api";
+import { SupabaseUser } from "@/types/user"; // ✅ Import the type
 
-const ButtonAccount = ({ user }: { user: any }) => {
+const ButtonAccount = ({ user }: { user: SupabaseUser }) => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const handleSignOut = async () => {

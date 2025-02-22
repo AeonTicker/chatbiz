@@ -2,8 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client"; // ✅ Use Supabase client
+import { SupabaseUser } from "@/types/user"; // ✅ Import the type
 
-const Logout = ({ user }: { user: any }) => {
+
+const Logout = ({ user }: { user: SupabaseUser }) => {
   const router = useRouter();
 
   const handleLogout = async () => {

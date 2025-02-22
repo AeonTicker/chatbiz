@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { createClient } from "@/utils/supabase/client"; // Import your custom Supabase client
 import config from "../config";
+import { SupabaseUser } from "@/types/user"; // ✅ Import the type
+
 
 const ButtonSignin = ({
   text = "Get started",
@@ -14,7 +16,7 @@ const ButtonSignin = ({
 }: {
   text?: string;
   extraStyle?: string;
-  user: any; // Securely validated user session
+  user: SupabaseUser; // Securely validated user session
 }) => {
   const router = useRouter();
   const [loading, setLoading] = useState(false);

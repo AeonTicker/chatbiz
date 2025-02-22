@@ -1,7 +1,6 @@
 import { ReactNode } from "react";
 import { Inter } from "next/font/google";
 import ClientLayout from "@/components/LayoutClient";
-import Header from "@/components/Header";
 import { cookies } from "next/headers"; // ✅ Use `cookies()` instead of `headers()`
 import "./globals.css";
 

@@ -8,12 +8,11 @@ import NextTopLoader from "nextjs-toploader";
 import { Toaster } from "react-hot-toast";
 import { Tooltip } from "react-tooltip";
 import config from "@/config";
-import { createClient } from "@/utils/supabase/client"; // ✅ Import client-side Supabase
+import { SupabaseUser } from "@/types/user";
 
 // ✅ Crisp customer chat support
 const CrispChat = ({ user }: { user: any }) => {
   const pathname = usePathname();
-  const supabase = createClient(); // ✅ Use Supabase client-side
 
   // ✅ Setup Crisp Chat with optional hiding logic
   useEffect(() => {
@@ -44,7 +43,7 @@ const CrispChat = ({ user }: { user: any }) => {
 };
 
 // ✅ Client-side layout wrappers
-const ClientLayout = ({ children, user }: { children: ReactNode; user: any }) => {
+const ClientLayout = ({ children, user }: { children: ReactNode; user: SupabaseUser }) => {
   return (
     <>
       {/* ✅ Show a loading progress bar when navigating between pages */}

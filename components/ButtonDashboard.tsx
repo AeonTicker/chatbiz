@@ -1,8 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { SupabaseUser } from "@/types/user"; // ✅ Import the type
 
-const ButtonDashboard = ({ user }: { user: any }) => {
+
+const ButtonDashboard = ({ user }: { user: SupabaseUser }) => {
   const router = useRouter();
 
   if (!user) return null; // ✅ Prevents rendering if user is not logged in

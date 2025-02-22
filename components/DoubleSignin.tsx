@@ -39,7 +39,7 @@ const DoubleSignin = () => {
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${window.location.origin}/auth/callback`, // ✅ Ensure correct redirect URL
+        redirectTo: `${window.location.origin}/dashboard`, // ✅ Ensure correct redirect URL
       },
     });
   

@@ -10,6 +10,7 @@ import config from "@/config";
 import ButtonSignin from "./ButtonSignin";
 import ButtonAccount from "./ButtonAccount"; // ✅ Import User Account Button
 import ButtonDashboard from "./ButtonDashboard";
+import { SupabaseUser } from "@/types/user";
 
 // import type { JSX } from "react";
 
@@ -36,7 +37,7 @@ const links: {
 
 // A header with a logo on the left, links in the center (like Pricing, etc...), and a CTA (like Get Started or Login) on the right.
 // The header is responsive, and on mobile, the links are hidden behind a burger button.
-const Header = ({ user }: { user: any }) => {
+const Header = ({ user }: { user: SupabaseUser }) => {
   const searchParams = useSearchParams();
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
@@ -46,7 +47,7 @@ const Header = ({ user }: { user: any }) => {
   }, [searchParams]);
 
   console.log("Header user state:", user);
-  
+
   return (
     <header className="bg-base-100 text-base-content transition-colors">
       <nav

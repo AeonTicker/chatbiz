@@ -11,7 +11,7 @@ import config from "@/config";
 import { SupabaseUser } from "@/types/user";
 
 // ✅ Crisp customer chat support
-const CrispChat = ({ user }: { user: any }) => {
+const CrispChat = ({ user }: { user: SupabaseUser }) => {
   const pathname = usePathname();
 
   // ✅ Setup Crisp Chat with optional hiding logic

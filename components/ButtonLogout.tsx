@@ -1,16 +1,15 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { supabase } from "@/lib/supabase";
-import { useAuth } from "@/hooks/useAuth";
+import { createClient } from "@/utils/supabase/client"; // ✅ Use Supabase client
 
-const Logout = () => {
+const Logout = ({ user }: { user: any }) => {
   const router = useRouter();
-  const { user } = useAuth(); // ✅ Ensure user state updates
 
   const handleLogout = async () => {
+    const supabase = createClient(); // ✅ Use client-side Supabase
     await supabase.auth.signOut();
-    router.push("/auth/login"); // ✅ Redirect after logout
+    router.push("/"); // ✅ Redirect after logout
   };
 
   if (!user) return null; // ✅ Hide button if already logged out

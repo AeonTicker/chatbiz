@@ -7,13 +7,13 @@ import { Crisp } from "crisp-sdk-web";
 import NextTopLoader from "nextjs-toploader";
 import { Toaster } from "react-hot-toast";
 import { Tooltip } from "react-tooltip";
-import { useAuth } from "@/hooks/useAuth"; // ✅ Now using `useAuth()`
 import config from "@/config";
+import { createClient } from "@/utils/supabase/client"; // ✅ Import client-side Supabase
 
 // ✅ Crisp customer chat support
-const CrispChat = (): null => {
+const CrispChat = ({ user }: { user: any }) => {
   const pathname = usePathname();
-  const { user } = useAuth(); // ✅ Use `useAuth()` instead of manually fetching session
+  const supabase = createClient(); // ✅ Use Supabase client-side
 
   // ✅ Setup Crisp Chat with optional hiding logic
   useEffect(() => {
@@ -44,7 +44,7 @@ const CrispChat = (): null => {
 };
 
 // ✅ Client-side layout wrappers
-const ClientLayout = ({ children }: { children: ReactNode }) => {
+const ClientLayout = ({ children, user }: { children: ReactNode; user: any }) => {
   return (
     <>
       {/* ✅ Show a loading progress bar when navigating between pages */}
@@ -63,8 +63,8 @@ const ClientLayout = ({ children }: { children: ReactNode }) => {
       {/* ✅ Display tooltips when using data-tooltip-id="tooltip" */}
       <Tooltip id="tooltip" className="z-[60] !opacity-100 max-w-sm shadow-lg" />
 
-      {/* ✅ Enable Crisp customer chat */}
-      <CrispChat />
+      {/* ✅ Enable Crisp customer chat, passing user prop */}
+      <CrispChat user={user} />
     </>
   );
 };

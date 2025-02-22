@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { supabase } from "@/lib/supabase"; // Ensure this is correctly imported
+import { createClient } from "@/utils/supabase/client"; // Ensure this is correctly imported
 
 const DoubleSignin = () => {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const supabase = createClient(); // ✅ Use client-side Supabase
 
   const handleEmailLogin = async () => {
     if (!email) {

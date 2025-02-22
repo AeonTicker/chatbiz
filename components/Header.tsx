@@ -4,10 +4,9 @@ import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import ThemeToggle from "./ThemeToggle";
 import logo from "@/app/icon.png";
 import config from "@/config";
-import { useAuth } from "@/hooks/useAuth";
+
 import ButtonSignin from "./ButtonSignin";
 import ButtonAccount from "./ButtonAccount"; // ✅ Import User Account Button
 import ButtonDashboard from "./ButtonDashboard";
@@ -37,11 +36,9 @@ const links: {
 
 // A header with a logo on the left, links in the center (like Pricing, etc...), and a CTA (like Get Started or Login) on the right.
 // The header is responsive, and on mobile, the links are hidden behind a burger button.
-const Header = () => {
+const Header = ({ user }: { user: any }) => {
   const searchParams = useSearchParams();
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const { user, loading } = useAuth(); // ✅ Using user from useAuth()
-
 
   // setIsOpen(false) when the route changes (i.e: when the user clicks on a link on mobile)
   useEffect(() => {
@@ -114,8 +111,9 @@ const Header = () => {
 
         {/* CTA on large screens , removed <ThemeToggle /> */}
         <div className="hidden lg:flex lg:justify-end lg:flex-1 lg:items-center space-x-4">
-          <ButtonDashboard /> {/* ✅ New Dashboard Button */}
-          {loading ? null : user ? <ButtonAccount /> : <ButtonSignin />}
+          <ButtonDashboard user={user} /> {/* ✅ New Dashboard Button */}
+          {user ? <ButtonAccount user={user} /> : <ButtonSignin user={user} />}
+
 
         </div>
 
@@ -190,9 +188,8 @@ const Header = () => {
             <div className="divider"></div>
             {/* Your CTA on small screens */}
             <div className="flex flex-col items-start space-y-4">
-            <ThemeToggle /> {/* Theme Switcher */}
-            {loading ? null : user ? <ButtonAccount /> : <ButtonSignin />}
-            <ButtonDashboard /> {/* ✅ New Dashboard Button */}
+            {user ? <ButtonAccount user={user} /> : <ButtonSignin user={user} />}
+            <ButtonDashboard user={user} /> {/* ✅ New Dashboard Button */}
             </div>
           </div>
         </div>

@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { supabase } from '../lib/supabase';
+import { createClient } from "@/utils/supabase/client"; // ✅ Correct import
+
 
 
 const UploadPage: React.FC = () => {
@@ -44,9 +45,12 @@ const UploadPage: React.FC = () => {
       const sanitizedFileName = file.name.replace(/\s+/g, '_');
 
       // Step 1: Upload file to Supabase Storage
+      const supabase = createClient(); // ✅ Ensure Supabase client is initialized
+
       const { data, error } = await supabase.storage
-        .from('pdf-uploads')
+        .from("pdf-uploads")
         .upload(`uploads/${Date.now()}_${sanitizedFileName}`, file);
+      
       if (error) {
         throw new Error(`Failed to upload file: ${error.message}`);
       }

@@ -1,36 +1,22 @@
-"use client";
-
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode } from "react";
 import { Inter } from "next/font/google";
 import ClientLayout from "@/components/LayoutClient";
-import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
-import { SessionContextProvider } from "@supabase/auth-helpers-react";
+import Header from "@/components/Header";
+import { cookies } from "next/headers"; // ✅ Use `cookies()` instead of `headers()`
 import "./globals.css";
 
 const font = Inter({ subsets: ["latin"] });
 
-export default function RootLayout({ children }: { children: ReactNode }) {
-  // 🔹 Initialize Supabase client
-  const supabase = createClientComponentClient();
-
-  // 🔹 State to store the theme
-  const [theme, setTheme] = useState<string>("light");
-
-  // 🔹 Ensure theme is set correctly on mount & updates dynamically
-  useEffect(() => {
-    const storedTheme = localStorage.getItem("theme") || "light";
-    setTheme(storedTheme);
-    document.documentElement.setAttribute("data-theme", storedTheme);
-  }, [theme]); // ✅ Add dependency to trigger re-renders on change
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  // ✅ Read user from `cookies()` instead of `headers()`
+  const userCookie = await cookies().then(c => c.get("x-user")?.value);
+  const user = userCookie ? JSON.parse(userCookie) : null;
 
   return (
-    <html lang="en" data-theme={theme} className={font.className}>
+    <html lang="en" className={font.className} data-theme="light">
       <body>
-        {/* ✅ Supabase Session Provider ensures authentication state persists */}
-        <SessionContextProvider supabaseClient={supabase}>
-          {/* ✅ ClientLayout handles wrappers like tooltips, toasts, etc. */}
-          <ClientLayout>{children}</ClientLayout>
-        </SessionContextProvider>
+        {/* ✅ Pass user to Header and ClientLayout */}
+        <ClientLayout user={user}>{children}</ClientLayout>
       </body>
     </html>
   );

@@ -3,15 +3,14 @@
 
 import { useState } from "react";
 import { Popover, Transition } from "@headlessui/react";
-import { useAuth } from "@/hooks/useAuth"; // ✅ Replace NextAuth with Supabase
-import { supabase } from "@/lib/supabase"; // ✅ Import Supabase client
+import { createClient } from "@/utils/supabase/client"; // ✅ Use Supabase client
 import apiClient from "@/lib/api";
 
-const ButtonAccount = () => {
-  const { user } = useAuth(); // ✅ Get user from Supabase session
+const ButtonAccount = ({ user }: { user: any }) => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const handleSignOut = async () => {
+    const supabase = createClient(); // ✅ Use client-side Supabase
     await supabase.auth.signOut();
     window.location.href = "/"; // Redirect after logout
   };

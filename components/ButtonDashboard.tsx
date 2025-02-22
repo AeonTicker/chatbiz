@@ -1,13 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useAuth } from "@/hooks/useAuth";
 
-const ButtonDashboard = () => {
-  const { user, loading } = useAuth();
+const ButtonDashboard = ({ user }: { user: any }) => {
   const router = useRouter();
 
-  if (loading || !user) return null; // ✅ Prevents flickering and unnecessary rendering
+  if (!user) return null; // ✅ Prevents rendering if user is not logged in
 
   return (
     <button

@@ -23,10 +23,10 @@ const AuthCallbackPage = () => {
 
         if (data?.session?.user) {
           console.log("✅ User authenticated:", data.session.user);
-          router.push("/dashboard"); // ✅ Redirect logged-in users
+          router.replace("/dashboard"); // ✅ Redirect logged-in users
         } else {
           console.warn("❌ No session found, redirecting to login...");
-          router.push("/auth/login");
+          router.replace("/auth/login");
         }
       } catch (err) {
         console.error("⚠️ Unexpected error in AuthCallback:", err);

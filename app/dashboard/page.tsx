@@ -20,7 +20,7 @@ export default function Dashboard() {
           // 🔹 Check session manually if `useAuth` didn't set it
           const { data } = await supabase.auth.getSession();
           if (!data?.session) {
-            router.push("/auth/login");
+            router.replace("/auth/login");
           } else {
             console.log("✅ Session found via Supabase:", data.session);
           }

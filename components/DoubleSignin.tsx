@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { supabase } from "@/lib/supabase"; // Ensure this is correctly imported
-import config from "@/config";
 
 const DoubleSignin = () => {
   const [email, setEmail] = useState("");
@@ -22,7 +21,7 @@ const DoubleSignin = () => {
       email,
       options: {
         shouldCreateUser: true, // ✅ Ensure users can sign up
-        emailRedirectTo: config.auth.callbackUrl, // ✅ Ensure correct redirect URL
+        emailRedirectTo: `${window.location.origin}/auth/callback`, // ✅ Ensure correct redirect URL
       },
     });
     
@@ -39,7 +38,7 @@ const DoubleSignin = () => {
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: config.auth.callbackUrl, // ✅ Ensure correct redirect URL
+        redirectTo: `${window.location.origin}/auth/callback`, // ✅ Ensure correct redirect URL
       },
     });
   

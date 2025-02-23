@@ -3,9 +3,6 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { createClient } from "@/utils/supabase/client"; // Import your custom Supabase client
-import config from "../config";
 import { SupabaseUser } from "@/types/user"; // ✅ Import the type
 
 
@@ -19,17 +16,9 @@ const ButtonSignin = ({
   user: SupabaseUser; // Securely validated user session
 }) => {
   const router = useRouter();
-  const [loading, setLoading] = useState(false);
-  const supabase = createClient(); // Use your custom Supabase client
 
   const handleClick = async () => {
-    if (user) {
-      router.push("/dashboard");
-      return;
-    }
-
-    // ✅ Instead of signing in, just redirect to the homepage
-    router.push("/auth/callback");
+    router.push("/auth/callback"); // ✅ Redirect to callback and let it decide
   };
 
   if (user) {
@@ -59,9 +48,8 @@ const ButtonSignin = ({
     <button
       className={`btn bg-gradient-to-r from-green-400 to-blue-500 text-white text-lg font-semibold py-2 px-4 rounded-md hover:opacity-90 transition-all duration-200 ${extraStyle || ""}`}
       onClick={handleClick}
-      disabled={loading}
     >
-      {loading ? "Signing in..." : text}
+      {text}
     </button>
   );
 };

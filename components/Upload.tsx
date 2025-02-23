@@ -85,7 +85,7 @@ const UploadPage: React.FC = () => {
       // Step 3: Save extracted text in Supabase (documents table)
       const { data: documentData, error: documentError } = await supabase
         .from('documents')
-        .insert([{ file_name: file.name, content: result.text, user_id: userData }])
+        .insert([{ file_name: file.name, content: result.text, user_id: userData.user.id }])
         .select('id'); // specify the uuid column, or use .select() to return all columns
 
       if (documentError) {
@@ -161,7 +161,7 @@ const UploadPage: React.FC = () => {
       {/* File Drop Zone */}
       <label
         htmlFor="file-upload"
-        className="mt-8 w-full max-w-2xl border-2 border-dashed border-blue-300 rounded-lg bg-blue-50 p-8 flex flex-col items-center cursor-pointer hover:bg-blue-100 transition"
+        className="mt-8 w-full max-w-xl border-2 border-dashed border-blue-300 rounded-lg bg-blue-50 p-8 flex flex-col items-center cursor-pointer hover:bg-blue-100 transition"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -175,8 +175,8 @@ const UploadPage: React.FC = () => {
             clipRule="evenodd"
           />
         </svg>
-        <p className="mt-4 text-lg font-semibold text-gray-700">Drop your document here</p>
-        <p className="text-sm text-gray-500">Support for PDF and document files</p>
+        <p className="mt-4 text-lg font-semibold text-gray-700">Upload your document here</p>
+        <p className="text-sm text-gray-500">Support for PDF files</p>
         <input
           id="file-upload"
           type="file"
@@ -212,6 +212,11 @@ const UploadPage: React.FC = () => {
 
     {/* Error Message */}
     {errorMessage && <p className="mt-4 text-red-500">{errorMessage}</p>}
+
+    {/* Show message when extractedText is empty */}
+    {extractedText === "" && !errorMessage && (
+      <p className="mt-4 text-red-500">Error: no selectable text found</p>
+    )}
 
     {/* Success Message */}
     {extractedText && !errorMessage && (

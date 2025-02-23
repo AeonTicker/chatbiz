@@ -5,6 +5,7 @@ import { createClient } from "@/utils/supabase/client"; // ✅ Correct import
 import { useRouter } from "next/navigation"; // ✅ Import router
 
 
+
 const UploadPage: React.FC = () => {
   const [file, setFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState<boolean>(false);
@@ -39,8 +40,8 @@ const UploadPage: React.FC = () => {
     const supabase = createClient();
 
       // ✅ Check if the user is authenticated
-      const { data, error } = await supabase.auth.getUser();
-      if (error || !data?.user) {
+      const { data: userData, error: userError } = await supabase.auth.getUser();
+      if (userError || !userData?.user) {
         router.push("/auth/callback"); // ✅ Redirect to homepage if not logged in
         return;
   }  
@@ -84,7 +85,7 @@ const UploadPage: React.FC = () => {
       // Step 3: Save extracted text in Supabase (documents table)
       const { data: documentData, error: documentError } = await supabase
         .from('documents')
-        .insert([{ file_name: file.name, content: result.text }])
+        .insert([{ file_name: file.name, content: result.text, user_id: userData }])
         .select('id'); // specify the uuid column, or use .select() to return all columns
 
       if (documentError) {
@@ -102,10 +103,19 @@ const UploadPage: React.FC = () => {
 
   // Analyze the extracted text using the analysis API route
   const handleAnalyze = async () => {
+    const supabase = createClient(); // Initialize Supabase client
+    
+    // ✅ Check if the user is authenticated
+    const { data, error } = await supabase.auth.getUser();
+    if (error || !data?.user) {
+      router.push("/auth/callback"); // ✅ Redirect to homepage if not logged in
+      return;
+    }
     if (!extractedText) {
       setErrorMessage('No extracted text available for analysis.');
       return;
     }
+    
     setAnalyzing(true);
     setErrorMessage(null);
     try {
@@ -142,7 +152,7 @@ const UploadPage: React.FC = () => {
 
   return (
 
- <div className="flex flex-col items-center justify-start min-h-[50vh] bg-white text-gray-900 px-6 pb-16">
+ <div className="flex flex-col items-center justify-start min-h-[50vh] bg-white text-gray-900 px-6 pb-16 pt-8 sm:pt-0" >
       {/* Header */}
       <div className="text-center">
         <h1 className="text-2xl font-extrabold text-gray-900">Analyze your scientific paper</h1>

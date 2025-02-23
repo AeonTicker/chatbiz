@@ -1,9 +1,5 @@
 // src/utils/supabase-chunks.ts
-import { createClient } from '@supabase/supabase-js';
-
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const supabaseServiceKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
-const supabase = createClient(supabaseUrl, supabaseServiceKey);
+import { createClient } from "@/utils/supabase/server"; // ✅ Use the existing server client
 
 /**
  * Saves an array of chunks and their embeddings to Supabase.
@@ -20,10 +16,19 @@ export const saveChunks = async (
     chunk_text: chunk,
     embedding: embeddings[index], // Store as JSON or use a vector column if available.
   }));
+
+  try {
+    // ✅ Initialize Supabase using `createClient()`
+    const supabase = await createClient();
+
   const { error } = await supabase
     .from('document_chunks')
     .insert(records);
   if (error) {
     throw new Error(`Failed to save chunks: ${error.message}`);
+  }
+
+  } catch (err) {
+    console.error("Error saving document chunks:", err);
   }
 };

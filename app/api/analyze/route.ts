@@ -6,6 +6,9 @@ import { embedChunk } from "@/utils/embedding";
 import { cosineSimilarity } from "@/utils/similarity";
 import { saveChunks } from "@/utils/supabase-chunks";
 import { saveAnswer } from "@/utils/supabase-answers";
+import { createClient } from "@/utils/supabase/server"; // ✅ Ensure correct import
+import { saveReport } from "@/utils/supabase-report";
+
 
 // Use the HuggingFace API key from environment variables.
 const hfApiKey = process.env.HUGGINGFACE_API_KEY;
@@ -21,6 +24,20 @@ const approximateTokenCount = (text: string): number => Math.ceil(text.length / 
 const MAX_CONTEXT_TOKENS = 10000;
 
 export async function POST(request: NextRequest) {
+
+    // ✅ Initialize Supabase
+    const supabase = await createClient();
+
+    // ✅ Get authenticated user
+    const {
+      data: { user },
+      error,
+    } = await supabase.auth.getUser();
+  
+    if (error || !user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
   try {
     // Parse the incoming JSON payload.
     const { documentId, content } = await request.json();
@@ -67,7 +84,12 @@ const questions = [
 //  "What regulatory and ethical challenges could impact the commercialization of this technology? Evaluate the current regulatory landscape and discuss how the technology adheres to ethical standards and access.",
 ];
 
-const analysisResults = [];
+const analysisResults: Array<{
+  question: string;
+  answer: string;
+  analysisId: string;
+  user_id: string; // ✅ Include user_id in each response
+}> = [];
 
 // For each question, compute its own embedding and select context.
 for (let i = 0; i < questions.length; i++) {
@@ -132,20 +154,27 @@ for (let i = 0; i < questions.length; i++) {
   console.log(`Received cleaned response for question ${i + 1}:`, cleanedResponse);
   
   // Save the analysis answer using our dedicated utility and get the analysis id.
-  const analysisId = await saveAnswer(documentId, i + 1, question, cleanedResponse);
+  const analysisId = await saveAnswer(documentId, i + 1, question, cleanedResponse, user.id) ?? '';
   console.log(`Analysis answer saved with ID ${analysisId} for question ${i + 1}`);
   
+
   analysisResults.push({
     question,
     answer: cleanedResponse,
-    analysisId
+    analysisId,
+    user_id: user.id,
   });
   }
   
+const reportId = await saveReport(documentId, user.id, analysisResults);
+console.log(`Full report saved with ID: ${reportId}`);
+
+
 
 return NextResponse.json({
   responses: analysisResults, // an array of { question, answer, analysisId, usedTokens } objects
   chunkCount: chunks.length,
+  reportId: reportId,
 });
 } catch (error) {
   console.error("Error during analysis:", error);

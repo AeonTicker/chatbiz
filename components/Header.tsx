@@ -11,6 +11,7 @@ import ButtonSignin from "./ButtonSignin";
 import ButtonAccount from "./ButtonAccount"; // ✅ Import User Account Button
 import ButtonDashboard from "./ButtonDashboard";
 import { SupabaseUser } from "@/types/user";
+import { createClient } from "@/utils/supabase/client"; // ✅ Fetch user client-side
 
 // import type { JSX } from "react";
 
@@ -37,9 +38,20 @@ const links: {
 
 // A header with a logo on the left, links in the center (like Pricing, etc...), and a CTA (like Get Started or Login) on the right.
 // The header is responsive, and on mobile, the links are hidden behind a burger button.
-const Header = ({ user }: { user: SupabaseUser }) => {
+const Header = () => {
+  const supabase = createClient(); // ✅ Initialize Supabase Client
   const searchParams = useSearchParams();
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [user, setUser] = useState<SupabaseUser | null>(null); // ✅ Add user state
+
+    // ✅ Fetch authenticated user on mount
+    useEffect(() => {
+      const fetchUser = async () => {
+        const { data } = await supabase.auth.getUser();
+        setUser(data?.user ?? null);
+      };
+      fetchUser();
+    }, []);
 
   // setIsOpen(false) when the route changes (i.e: when the user clicks on a link on mobile)
   useEffect(() => {

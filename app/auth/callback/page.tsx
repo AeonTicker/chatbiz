@@ -10,13 +10,13 @@ export default function AuthCallback() {
 
   useEffect(() => {
     const handleAuth = async () => {
-      const { data, error } = await supabase.auth.getSession(); // ✅ Refresh session
+      const { data, error } = await supabase.auth.getUser(); // ✅ Use getUser()
 
-      if (data?.session) {
-        router.replace("/dashboard"); // ✅ Redirect only after confirming session
+      if (data?.user) {
+        router.replace("/dashboard"); // ✅ Redirect to Dashboard
       } else {
-        console.log("Error confirming session:", error?.message);
-        router.replace("/"); // ✅ Redirect back to login if session fails
+        console.error("Authentication failed:", error?.message);
+        router.replace("/"); // ✅ Redirect back to login
       }
     };
 
@@ -25,8 +25,9 @@ export default function AuthCallback() {
 
   return (
     <main>
-        <p className="bg-white min-h-[30vh] max-h-[50vh] flex flex-col justify-center items-center text-center text-2xl text-gray-700">Loading...</p>       
+      <p className="bg-white min-h-[30vh] max-h-[50vh] flex flex-col justify-center items-center text-center text-2xl text-gray-700">
+        Loading...
+      </p>
     </main>
   );
 }
-

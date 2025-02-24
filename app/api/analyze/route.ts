@@ -91,6 +91,7 @@ const questions = [
 //  "What regulatory and ethical challenges could impact the commercialization of this technology? Evaluate the current regulatory landscape and discuss how the technology adheres to ethical standards and access.",
 ];
 
+
 const analysisResults: Array<{
   question: string;
   answer: string;
@@ -153,13 +154,16 @@ for (let i = 0; i < questions.length; i++) {
     continue;
   }
   
-  // Clean up the response.
-  const cleanedResponse = responseMessage
-    .replace(/<\s*think\s*>[\s\S]*?<\/\s*think\s*>/gi, "")
-    .replace(/[\s\S]*<\/\s*think\s*>/gi, "")
-    .trim();
-  console.log(`Received cleaned response for question ${i + 1}:`, cleanedResponse);
-  
+// Clean up the response.
+const cleanedResponse = responseMessage
+  .replace(/<\s*think\s*>[\s\S]*?<\/\s*think\s*>/gi, "") // Remove <think> tags
+  .replace(/[\s\S]*<\/\s*think\s*>/gi, "") // Remove stray </think>
+  .replace(/.*?(?=\bAnswer:\b)/s, "") // Remove anything before "Answer:"
+  .replace(/\bAnswer:\s*/i, "") // Remove the "Answer:" label itself
+  .trim();
+
+console.log(`Received cleaned response for question ${i + 1}:`, cleanedResponse);
+
   // Save the analysis answer using our dedicated utility and get the analysis id.
   const analysisId = await saveAnswer(documentId, i + 1, question, cleanedResponse, user.id) ?? '';
   console.log(`Analysis answer saved with ID ${analysisId} for question ${i + 1}`);

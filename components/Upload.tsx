@@ -42,8 +42,6 @@ const UploadPage: React.FC = () => {
   const handleUpload = async () => {
     const supabase = createClient();
 
-    setUploadAttempted(true); // ✅ Mark upload as attempted
-
       // ✅ Check if the user is authenticated
       const { data: userData, error: userError } = await supabase.auth.getUser();
       if (userError || !userData?.user) {
@@ -103,6 +101,7 @@ const UploadPage: React.FC = () => {
       setErrorMessage((error as Error).message || 'An unexpected error occurred.');
     } finally {
       setUploading(false);
+      setUploadAttempted(true); // ✅ Mark upload as attempted
     }
   };
 
@@ -219,13 +218,6 @@ const UploadPage: React.FC = () => {
     {/* Error Message */}
     {errorMessage && <p className="mt-4 text-red-500">{errorMessage}</p>}
 
-    {/* Show message when extractedText is empty or null AFTER upload is attempted */}
-    {uploadAttempted && (!extractedText || extractedText.trim() === "") && !errorMessage && (
-      <p className="mt-4 text-red-500">No selectable text found</p>
-      
-    )
-    }
-
     {/* Success Message */}
     {extractedText && !errorMessage && (
     <p className="mt-4 text-green-500">Upload Successful</p>
@@ -240,6 +232,13 @@ const UploadPage: React.FC = () => {
         </p>
     </div>
     )}
+
+    {/* Show message when extractedText is empty or null AFTER upload is attempted */}
+    {uploadAttempted && (!extractedText || extractedText.trim() === "") && !errorMessage && (
+      <p className="mt-4 text-red-500">No selectable text found</p>
+  
+    )
+    }
 
   
       {/* Analyze Button */}

@@ -1,20 +1,22 @@
 import { ReactNode } from "react";
 import { Inter } from "next/font/google";
 import ClientLayout from "@/components/LayoutClient";
-import { cookies } from "next/headers"; // ✅ Use `cookies()` instead of `headers()`
+import { createClient } from "@/utils/supabase/server"; // ✅ Use Supabase server client
 import "./globals.css";
 
 const font = Inter({ subsets: ["latin"] });
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  // ✅ Read user from `cookies()` instead of `headers()`
-  const userCookie = await cookies().then(c => c.get("x-user")?.value);
-  const user = userCookie ? JSON.parse(userCookie) : null;
+  // ✅ Fetch authenticated user using Supabase Server Client
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser(); // ✅ Get user from server session
 
   return (
     <html lang="en" className={font.className} data-theme="light">
       <body>
-        {/* ✅ Pass user to Header and ClientLayout */}
+        {/* ✅ Pass user from SSR to ClientLayout */}
         <ClientLayout user={user}>{children}</ClientLayout>
       </body>
     </html>

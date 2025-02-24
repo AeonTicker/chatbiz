@@ -8,9 +8,6 @@
 // import CTA from "@/components/CTA";
 // import DoubleSignin from "@/components/DoubleSignin";
 
-import { Suspense } from 'react'
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 import HeroLogin from "@/components/HeroLogin";
 import Upload from "@/components/Upload";
 import { createClient } from "@/utils/supabase/server";
@@ -24,14 +21,10 @@ export default async function Home() {
   
   return (
     <>
-      <Suspense>
-        <Header user={user} /> {/* ✅ Pass actual user state */}
-      </Suspense>
       <main>
         <HeroLogin />
         <Upload />
       </main>
-      <Footer />
     </>
   );
 }

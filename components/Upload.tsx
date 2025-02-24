@@ -20,6 +20,8 @@ const UploadPage: React.FC = () => {
   const [analyzing, setAnalyzing] = useState<boolean>(false);
   // const [customPrompt, setCustomPrompt] = useState<string>("");
 
+  const [confirmationMessage, setConfirmationMessage] = useState<string | null>(null);
+
   // Add at the top with your other state hooks:
   const [documentId, setDocumentId] = useState<string | null>(null);
 
@@ -118,6 +120,8 @@ const UploadPage: React.FC = () => {
     
     setAnalyzing(true);
     setErrorMessage(null);
+    setConfirmationMessage("Your report will be ready in a minute \n We'll email it to you and add it to your dashboard");
+
     try {
       const response = await fetch('/api/analyze', {
         method: 'POST',
@@ -252,29 +256,12 @@ const UploadPage: React.FC = () => {
         </button>
       )}
   
-{/* Analysis Result */}
-{analysis && analysis.responses && (
-  <div className="mt-6 p-4 bg-blue-50 border-2 border-blue-300 rounded-lg max-w-2xl">
-    <h2 className="text-lg font-semibold mb-2">Analysis Results:</h2>
-    {/* Display the header info */}
-    <p className="mb-4 text-sm text-gray-700">{analysis.header}</p>
-    {analysis.responses.map((item, index) => (
-      <div key={index} className="mb-4">
-        <p className="text-sm text-gray-700">
-          <strong>Question {index + 1}:</strong> {item.question}
-        </p>
-        <p className="text-sm text-gray-700">
-          <strong>Answer:</strong> {item.answer}
-        </p>
-        <p className="text-xs text-gray-500">
-          <strong>Analysis ID:</strong> {item.analysisId}
-        </p>
-      </div>
-    ))}
+    {/* Analysis Result */}
+    {/* Confirmation Message */}
+    {confirmationMessage && (
+      <p className="mt-4 text-black-600 text-center whitespace-pre-line">{confirmationMessage}</p>
+    )}
   </div>
-)}
-
-</div>
 );
 }
 export default UploadPage;

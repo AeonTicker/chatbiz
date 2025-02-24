@@ -1,7 +1,5 @@
 import { notFound } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
-import type { PageProps } from "@/types/PageProps"; // Adjust the path to the correct type declarations
-
 
 const questionCaptions: Record<string, string> = {
   "Summarize the paper in one sentence for a secondary school student level.":
@@ -24,22 +22,21 @@ const questionCaptions: Record<string, string> = {
     "🌍 Societal & Environmental Impact",
 };
 
+
 // ✅ Fix: Ensure params is NOT async or a Promise
-export default async function ReportPage({ params }: PageProps) {
-  if (!params || typeof params !== "object" || !params.slug) {
-    console.error("Invalid params:", params);
-    return notFound();
-  }
+export default async function ReportPage({params}: {params: Promise<{ slug: string }>}) {
+
+  const { slug } = await params;
 
   const supabase = await createClient(); // ✅ Await createClient() to get the supabase client
 
-  console.log("Fetching report for slug:", params.slug); // ✅ Debugging log
+  console.log("Fetching report for slug:", slug); // ✅ Debugging log
 
   // ✅ Fetch report using `slug`
   const { data: report, error } = await supabase
     .from("reports")
     .select("*")
-    .eq("report_url", params.slug)
+    .eq("report_url", slug)
     .single();
 
   if (error || !report) {

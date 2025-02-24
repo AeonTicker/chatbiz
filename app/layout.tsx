@@ -6,6 +6,7 @@ import "./globals.css";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { Analytics } from "@vercel/analytics/react"
 
 const font = Inter({ subsets: ["latin"] });
 
@@ -22,9 +23,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         {/* ✅ Pass user from SSR to ClientLayout */}
         <GoogleAnalytics />
         <Suspense fallback={<p>Loading...</p>}>
-          <Header user={user} />
+          <Header />
         </Suspense>
         <ClientLayout user={user}>{children}</ClientLayout>
+        <Analytics />
         <Footer />
       </body>
     </html>

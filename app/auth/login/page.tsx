@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <>
       <Suspense>
-        <Header user={{}} />
+        <Header />
       </Suspense>
       <main>
         <HeroLogin />

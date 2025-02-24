@@ -9,9 +9,7 @@ import { Toaster } from "react-hot-toast";
 import { Tooltip } from "react-tooltip";
 import config from "@/config";
 import { SupabaseUser } from "@/types/user";
-import Header from "@/components/Header"; // ✅ Import Header
-import Footer from "@/components/Footer"; // ✅ Import Footer
-import { Suspense } from 'react'
+
 
 // ✅ Crisp customer chat support
 const CrispChat = ({ user }: { user: SupabaseUser }) => {

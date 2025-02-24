@@ -47,11 +47,13 @@ const Header = () => {
     // ✅ Fetch authenticated user on mount
     useEffect(() => {
       const fetchUser = async () => {
+        const supabase = createClient(); // ✅ Initialize inside useEffect
         const { data } = await supabase.auth.getUser();
         setUser(data?.user ?? null);
       };
       fetchUser();
-    }, []);
+    }, []); // ✅ No missing dependency warning
+    
 
   // setIsOpen(false) when the route changes (i.e: when the user clicks on a link on mobile)
   useEffect(() => {

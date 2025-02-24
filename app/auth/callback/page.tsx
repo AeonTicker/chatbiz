@@ -4,8 +4,6 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 import { Suspense } from 'react'
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 
 export default function AuthCallback() {
   const supabase = createClient();
@@ -28,13 +26,7 @@ export default function AuthCallback() {
 
   return (
     <main>
-      <Suspense>
-        <Header user={{}} />
-      </Suspense>
-      <main>
         <p className="bg-white min-h-[30vh] max-h-[50vh] flex flex-col justify-center items-center text-center text-2xl text-gray-700">Loading...</p>       
-      </main>
-      <Footer />
     </main>
   );
 }

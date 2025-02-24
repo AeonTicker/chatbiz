@@ -9,13 +9,14 @@ import { useRouter } from "next/navigation"; // ✅ Import router
 const UploadPage: React.FC = () => {
   const [file, setFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState<boolean>(false);
+  const [uploadAttempted, setUploadAttempted] = useState<boolean>(false);
   const [extractedText, setExtractedText] = useState<string | null>(null);
   interface AnalysisResult {
     header: string;
     responses: { question: string; answer: string; analysisId: string }[];
   }
   
-  const [analysis, setAnalysis] = useState<AnalysisResult | null>(null);
+  const [, setAnalysis] = useState<AnalysisResult | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [analyzing, setAnalyzing] = useState<boolean>(false);
   // const [customPrompt, setCustomPrompt] = useState<string>("");
@@ -40,6 +41,8 @@ const UploadPage: React.FC = () => {
   // Upload the PDF to Supabase Storage and extract text via the API
   const handleUpload = async () => {
     const supabase = createClient();
+
+    setUploadAttempted(true); // ✅ Mark upload as attempted
 
       // ✅ Check if the user is authenticated
       const { data: userData, error: userError } = await supabase.auth.getUser();
@@ -107,20 +110,19 @@ const UploadPage: React.FC = () => {
   const handleAnalyze = async () => {
     const supabase = createClient(); // Initialize Supabase client
     
+    // ✅ Reset previous messages before starting analysis
+    setErrorMessage(null);
+
     // ✅ Check if the user is authenticated
     const { data, error } = await supabase.auth.getUser();
     if (error || !data?.user) {
       router.push("/auth/callback"); // ✅ Redirect to homepage if not logged in
       return;
     }
-    if (!extractedText) {
-      setErrorMessage('No extracted text available for analysis.');
-      return;
-    }
     
     setAnalyzing(true);
     setErrorMessage(null);
-    setConfirmationMessage("Your report will be ready in a minute \n We'll email it to you and add it to your dashboard");
+    setConfirmationMessage("Your report will be ready in a few minutes \n We'll email it to you and add it to your dashboard");
 
     try {
       const response = await fetch('/api/analyze', {
@@ -217,10 +219,12 @@ const UploadPage: React.FC = () => {
     {/* Error Message */}
     {errorMessage && <p className="mt-4 text-red-500">{errorMessage}</p>}
 
-    {/* Show message when extractedText is empty */}
-    {extractedText === "" && !errorMessage && (
-      <p className="mt-4 text-red-500">Error: no selectable text found</p>
-    )}
+    {/* Show message when extractedText is empty or null AFTER upload is attempted */}
+    {uploadAttempted && (!extractedText || extractedText.trim() === "") && !errorMessage && (
+      <p className="mt-4 text-red-500">No selectable text found</p>
+      
+    )
+    }
 
     {/* Success Message */}
     {extractedText && !errorMessage && (

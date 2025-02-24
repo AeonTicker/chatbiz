@@ -33,9 +33,16 @@ export async function POST(request: NextRequest) {
       data: { user },
       error,
     } = await supabase.auth.getUser();
+
+    console.log("Authenticated User:", user);
   
     if (error || !user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+        // ✅ Ensure user has email
+    if (!user?.email) {
+      return NextResponse.json({ error: "User email is required" }, { status: 400 });
     }
 
   try {
@@ -166,10 +173,8 @@ for (let i = 0; i < questions.length; i++) {
   });
   }
   
-const reportId = await saveReport(documentId, user.id, analysisResults);
+const reportId = await saveReport(documentId, user.id, JSON.stringify(analysisResults), user.email) ?? '';
 console.log(`Full report saved with ID: ${reportId}`);
-
-
 
 return NextResponse.json({
   responses: analysisResults, // an array of { question, answer, analysisId, usedTokens } objects

@@ -23,12 +23,16 @@ const questionCaptions: Record<string, string> = {
 };
 
 interface PageProps {
-  params: {
-    slug: string;
-  };
+  params: { slug: string };
 }
 
+// ✅ Fix: Ensure params is NOT async or a Promise
 export default async function ReportPage({ params }: PageProps) {
+  if (!params || typeof params !== "object" || !params.slug) {
+    console.error("Invalid params:", params);
+    return notFound();
+  }
+
   const supabase = await createClient(); // ✅ Await createClient() to get the supabase client
 
   console.log("Fetching report for slug:", params.slug); // ✅ Debugging log

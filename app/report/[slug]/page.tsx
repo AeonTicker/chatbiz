@@ -22,8 +22,13 @@ const questionCaptions: Record<string, string> = {
     "🌍 Societal & Environmental Impact",
 };
 
+interface PageProps {
+  params: {
+    slug: string;
+  };
+}
 
-export default async function ReportPage({ params }: { params: { slug: string } }) {
+export default async function ReportPage({ params }: PageProps) {
   const supabase = await createClient(); // ✅ Await createClient() to get the supabase client
 
   console.log("Fetching report for slug:", params.slug); // ✅ Debugging log

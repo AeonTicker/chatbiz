@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
+import type { PageProps } from "@/types/PageProps"; // Adjust the path to the correct type declarations
+
 
 const questionCaptions: Record<string, string> = {
   "Summarize the paper in one sentence for a secondary school student level.":
@@ -21,10 +23,6 @@ const questionCaptions: Record<string, string> = {
   "What is the societal and environmental impact of this technology? Assess its ability to solve critical societal challenges and its environmental footprint regarding sustainable innovation.":
     "🌍 Societal & Environmental Impact",
 };
-
-interface PageProps {
-  params: { slug: string };
-}
 
 // ✅ Fix: Ensure params is NOT async or a Promise
 export default async function ReportPage({ params }: PageProps) {

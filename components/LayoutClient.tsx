@@ -11,6 +11,7 @@ import config from "@/config";
 import { SupabaseUser } from "@/types/user";
 import Header from "@/components/Header"; // ✅ Import Header
 import Footer from "@/components/Footer"; // ✅ Import Footer
+import { Suspense } from 'react'
 
 // ✅ Crisp customer chat support
 const CrispChat = ({ user }: { user: SupabaseUser }) => {
@@ -51,14 +52,8 @@ const ClientLayout = ({ children, user }: { children: ReactNode; user: SupabaseU
       {/* ✅ Show a loading progress bar when navigating between pages */}
       <NextTopLoader color={config.colors.main} showSpinner={false} />
 
-      {/* ✅ Include the Header on all pages */}
-      <Header user={user} />
-
       {/* ✅ Main content from app/page.tsx */}
       <main className="flex-grow">{children}</main>
-
-      {/* ✅ Include the Footer on all pages */}
-      <Footer />
 
       {/* ✅ Show success/error notifications anywhere in the app */}
       <Toaster toastOptions={{ duration: 3000 }} />

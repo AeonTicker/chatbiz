@@ -10,15 +10,9 @@
 
 import HeroLogin from "@/components/HeroLogin";
 import Upload from "@/components/Upload";
-import { createClient } from "@/utils/supabase/server";
 
 export default async function Home() {
-  const supabase = await createClient()
 
-  const { data } = await supabase.auth.getUser()
-  const user = data?.user ?? null; // ✅ Ensure user is either a valid object or null
-
-  
   return (
     <>
       <main>

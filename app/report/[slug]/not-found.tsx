@@ -3,7 +3,7 @@ export default function NotFound() {
       <div className="flex flex-col items-center justify-center min-h-screen text-center">
         <h1 className="text-3xl font-bold text-red-600">404 - Report Not Found</h1>
         <p className="text-gray-600 mt-2">
-          The report you're looking for does not exist or has been removed.
+          The report you&apos;re looking for does not exist or has been removed.
         </p>
         <a
           href="/dashboard"

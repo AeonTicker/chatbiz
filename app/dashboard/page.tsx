@@ -1,6 +1,5 @@
 import { redirect } from 'next/navigation'
 import { createClient } from '@/utils/supabase/server'
-import { Suspense } from 'react'
 import Upload from "@/components/Upload";
 import UserDisplay from "@/components/UserDisplay";
 

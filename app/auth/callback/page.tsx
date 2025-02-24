@@ -3,7 +3,6 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
-import { Suspense } from 'react'
 
 export default function AuthCallback() {
   const supabase = createClient();

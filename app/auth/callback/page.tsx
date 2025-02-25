@@ -8,25 +8,31 @@ export default function AuthCallback() {
   const supabase = createClient();
   const router = useRouter();
   const [loading, setLoading] = useState(true); // ✅ Track loading state
+  const [error, setError] = useState<string | null>(null); // ✅ Track error
 
   useEffect(() => {
     const handleAuth = async () => {
-      // ✅ Listen for auth changes
-      const { data: authListener } = supabase.auth.onAuthStateChange(
-        async (event, session) => {
-          if (session?.user) {
-            router.replace("/dashboard"); // ✅ Redirect to dashboard if user is authenticated
-          } else {
-            console.error("Authentication failed:", event);
-            router.replace("/"); // ✅ Redirect to homepage if no session
-          }
-        }
-      );
+      try {
+        setLoading(true);
+        
+        // ✅ Fetch user explicitly
+        const { data, error } = await supabase.auth.getUser();
+        if (error) throw error;
 
-      setLoading(false); // ✅ Ensure loading state updates
-      return () => {
-        authListener.subscription.unsubscribe(); // ✅ Cleanup listener on unmount
-      };
+        if (data?.user) {
+          console.log("✅ Authenticated, redirecting to dashboard...");
+          router.replace("/dashboard");
+        } else {
+          console.log("❌ No session, redirecting to homepage...");
+          router.replace("/");
+        }
+      } catch (error) {
+        console.error("Auth error:", error);
+        setError("Authentication failed. Redirecting...");
+        setTimeout(() => router.replace("/"), 3000); // ✅ Failsafe redirect after 3 seconds
+      } finally {
+        setLoading(false);
+      }
     };
 
     handleAuth();
@@ -42,5 +48,15 @@ export default function AuthCallback() {
     );
   }
 
-  return null; // ✅ Avoid flashing "Loading..." once redirection occurs
+  if (error) {
+    return (
+      <main>
+        <p className="bg-white min-h-[30vh] max-h-[50vh] flex flex-col justify-center items-center text-center text-xl text-red-600">
+          {error}
+        </p>
+      </main>
+    );
+  }
+
+  return null;
 }

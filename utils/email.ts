@@ -22,8 +22,8 @@ export async function sendReportEmail(email: string, reportUrl: string) {
         <p>Hello,</p>
         <p>Your analysis report is now ready! Click the link below to view your report:</p>
         <p><a href="${fullReportUrl}" target="_blank">View Report: ${fullReportUrl}</a></p>
-        <p>Thank you for accelerating tech transfer.</p>
-      `,
+        <p>Thank you for accelerating tech transfer.</p>`,
+      replyTo: "codinray@gmail.com", // 👈 Set the reply-to address here`,
     });
 
     console.log("📩 Email sent successfully:", response);

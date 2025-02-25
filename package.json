@@ -13,6 +13,7 @@
     "@heroicons/react": "^2.2.0",
     "@huggingface/inference": "^3.0.0",
     "@next-auth/supabase-adapter": "^0.2.1",
+    "@next/third-parties": "^15.1.7",
     "@supabase/auth-helpers-react": "^0.5.0",
     "@supabase/auth-helpers-shared": "^0.7.0",
     "@supabase/ssr": "^0.5.2",

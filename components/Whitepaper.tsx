@@ -136,7 +136,7 @@ const Whitepaper = () => {
 
 
             <section>
-                <h2>4. Roadmap</h2>
+                <h2>3. Roadmap</h2>
 
                 <h3>Phase 1: Platform Development</h3>
                 <ul>
@@ -158,7 +158,7 @@ const Whitepaper = () => {
             </section>
             <hr />
             <section>
-                <h2>5. Conclusion</h2>
+                <h2>4. Conclusion</h2>
                 <p>
                     Tech2Transfer is supporting  the technology transfer process by leveraging AI and automation. By enhancing research visibility and accelerating commercialization, 
                     Tech2Transfer aims to drive global innovation forward.

@@ -61,7 +61,7 @@ const Whitepaper = () => {
             <section>
             <h2>2. AI Agent Design</h2>
 
-            T2T's assessment platform is built on a multi-layered architecture that ingests, parses, and evaluates 
+            T2T&apos;s assessment platform is built on a multi-layered architecture that ingests, parses, and evaluates 
             scientific manuscripts, ultimately generating a structured report on Tech Transfer Evaluation Criteria. 
             This section details the technical design, from input parsing and chunk-based analysis to agent orchestration
             and iterative model improvement.
@@ -83,9 +83,9 @@ const Whitepaper = () => {
 
             <h3>2.2: Chunking & Embedding (RAG Approach)</h3>
 
-            In many cases, research papers exceed an LLM's token limits. 
+            In many cases, research papers exceed an LLM&apos;s token limits. 
             Retrieval-Augmented Generation (RAG) solves this by subdividing documents into 
-            smaller "chunks" and embedding them in a vector database:
+            smaller chunks and embedding them in a vector database:
 
 
             <h4>1. Chunking </h4>

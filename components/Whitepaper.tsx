@@ -27,7 +27,7 @@ const Whitepaper = () => {
             </section>
             <hr />
             <section>
-                <h2>2. The Problem</h2>
+                <h2>The Problem</h2>
                 <p>
                     Despite the vast number of research projects being developed globally, only a 
                     fraction successfully transition into viable products or services. The primary 
@@ -42,9 +42,9 @@ const Whitepaper = () => {
             </section>
             <hr />
             <section>
-                <h2>3. Tech2Transfer Solution</h2>
+                <h2>Tech2Transfer Solution</h2>
 
-                <h3>3.1 AI-Powered Research Analysis</h3>
+                <h3>1 AI-Powered Research Analysis</h3>
                 <p>
                     Our platform integrates machine learning models that evaluate research papers, 
                     patents, and technical reports to determine commercial viability, intellectual 
@@ -56,17 +56,86 @@ const Whitepaper = () => {
                     <li><strong>Market potential evaluation:</strong> Data-driven insights into scalability.</li>
                 </ul>
 
-                <h3>3.2 Intelligent Matchmaking</h3>
-                <p>
-                    Tech2Transfer connects researchers with relevant stakeholders based on AI-driven matchmaking.
-                </p>
-                <ul>
-                    <li><strong>Investors & Venture Capitalists:</strong> Seeking promising startups.</li>
-                    <li><strong>Industry Partners:</strong> Looking for cutting-edge innovations.</li>
-                    <li><strong>Licensing Opportunities:</strong> Connecting R&D teams worldwide.</li>
-                </ul>
             </section>
             <hr />
+            <section>
+            <h2>2. AI Agent Design</h2>
+
+            T2T's assessment platform is built on a multi-layered architecture that ingests, parses, and evaluates 
+            scientific manuscripts, ultimately generating a structured report on Tech Transfer Evaluation Criteria. 
+            This section details the technical design, from input parsing and chunk-based analysis to agent orchestration
+            and iterative model improvement.
+
+            <h3>2.1: Input & Parsing</h3>
+            <h4>Document Ingestion</h4>
+                <ul>
+                    <li>Manuscripts are uploaded in PDF via a web interface or API.</li>
+                    <li>Each document is assigned a paper_id for traceability.</li>
+                </ul>
+
+                <h4>Text Extraction</h4>
+                <ul>
+                    <li>Library pdf-parse converts the manuscript into raw text.</li>
+                    <li>Each document is assigned a paper_id for traceability.</li>
+                </ul>
+                These parsing steps ensure the AI agent receives a clean and segmented text input, 
+                preparing the data for analysis.
+
+            <h3>2.2: Chunking & Embedding (RAG Approach)</h3>
+
+            In many cases, research papers exceed an LLM's token limits. 
+            Retrieval-Augmented Generation (RAG) solves this by subdividing documents into 
+            smaller "chunks" and embedding them in a vector database:
+
+
+            <h4>1. Chunking </h4>
+                <ul>
+                    <li>
+                    Text is split into segments (often <strong>~1,000 tokens</strong>{" "}
+                    each) based on paragraphs, sections, or page boundaries.
+                    </li>
+                    <li>
+                    Each chunk is stored with metadata, including page range, section
+                    header, and paper_id.
+                    </li>
+                </ul>
+
+                <h4>Vector Embedding & Indexing</h4>
+                <ul>
+                    <li>
+                    Each chunk is <strong>embedded</strong> using the Sentence-BERT model.
+                    </li>
+                    <li>
+                    The resulting embeddings are stored in a vector database for 
+                    <strong>fast similarity searches</strong>.
+                    </li>
+                </ul>
+
+
+                <h4>Retrieval</h4>
+                <ul>
+                    <li>
+                    When the AI needs to perform a specific check, it creates an 
+                    <strong>embedded query</strong>.
+                    </li>
+                    <li>
+                    Relevant chunks are retrieved via <strong>similarity search</strong>.
+                    </li>
+                    <li>
+                    The top N chunks form a <strong>context prompt</strong>, which is
+                    then fed into the LLM for focused analysis.
+                    </li>
+                </ul>
+
+            <p>
+                This approach maximizes <strong>accuracy</strong> (by including only
+                relevant text) and <strong>efficiency</strong> (by avoiding the cost of
+                processing an entire document at once).
+
+            </p>
+            </section>
+
+
             <section>
                 <h2>4. Roadmap</h2>
 
@@ -78,8 +147,17 @@ const Whitepaper = () => {
 
                 <h3>Phase 2: Expansion</h3>
                 <ul>
-                    <li>Introduction of IP management.</li>
-                    <li>Expansion into European and North American research institutions.</li>
+                    <ol><strong> Introduction of Intelligent Matchmaking: </strong> T2T connects researchers with relevant stakeholders. 
+                <p>
+
+                </p>
+                <ul>
+                    <li><strong>Investors & Venture Capitalists:</strong> Seeking promising startups.</li>
+                    <li><strong>Industry Partners:</strong> Looking for cutting-edge innovations.</li>
+                    <li><strong>Licensing Opportunities:</strong> Connecting R&D teams worldwide.</li>
+                </ul>
+
+                    Expansion into European and North American research and Tech Transfer institutions.</ol>
                 </ul>
             </section>
             <hr />

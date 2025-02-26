@@ -44,7 +44,7 @@ const Whitepaper = () => {
             <section>
                 <h2>Tech2Transfer Solution</h2>
 
-                <h3>1 AI-Powered Research Analysis</h3>
+                <h3>AI-Powered Research Analysis</h3>
                 <p>
                     Our platform integrates machine learning models that evaluate research papers, 
                     patents, and technical reports to determine commercial viability, intellectual 

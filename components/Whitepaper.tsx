@@ -91,8 +91,7 @@ const Whitepaper = () => {
             <h4>1. Chunking </h4>
                 <ul>
                     <li>
-                    Text is split into segments (often <strong>~1,000 tokens</strong>{" "}
-                    each) based on paragraphs, sections, or page boundaries.
+                    Text is split into segments (often ~1,000 tokens each) based on paragraphs, sections, or page boundaries.
                     </li>
                     <li>
                     Each chunk is stored with metadata, including page range, section
@@ -103,11 +102,11 @@ const Whitepaper = () => {
                 <h4>Vector Embedding & Indexing</h4>
                 <ul>
                     <li>
-                    Each chunk is <strong>embedded</strong> using the Sentence-BERT model.
+                    Each chunk is embedded using the Sentence-BERT model.
                     </li>
                     <li>
                     The resulting embeddings are stored in a vector database for 
-                    <strong>fast similarity searches</strong>.
+                    fast similarity searches.
                     </li>
                 </ul>
 
@@ -116,20 +115,20 @@ const Whitepaper = () => {
                 <ul>
                     <li>
                     When the AI needs to perform a specific check, it creates an 
-                    <strong>embedded query</strong>.
+                    embedded query.
                     </li>
                     <li>
-                    Relevant chunks are retrieved via <strong>similarity search</strong>.
+                    Relevant chunks are retrieved via similarity search.
                     </li>
                     <li>
-                    The top N chunks form a <strong>context prompt</strong>, which is
+                    The top N chunks form a context prompt, which is
                     then fed into the LLM for focused analysis.
                     </li>
                 </ul>
 
             <p>
-                This approach maximizes <strong>accuracy</strong> (by including only
-                relevant text) and <strong>efficiency</strong> (by avoiding the cost of
+                This approach maximizes accuracy (by including only
+                relevant text) and efficiency (by avoiding the cost of
                 processing an entire document at once).
 
             </p>
@@ -146,27 +145,23 @@ const Whitepaper = () => {
                 </ul>
 
                 <h3>Phase 2: Expansion</h3>
-                <ul>
-                    <ol><strong> Introduction of Intelligent Matchmaking: </strong> T2T connects researchers with relevant stakeholders. 
+  
+                    <strong>Introduction of Intelligent Matchmaking:</strong> connect researchers with relevant stakeholders.
+                    <ul>
+                        <li><strong>Investors & Venture Capitalists:</strong> Seeking promising startups.</li>
+                        <li><strong>Industry Partners:</strong> Looking for cutting-edge innovations.</li>
+                        <li><strong>Licensing Opportunities:</strong> Connecting R&D teams worldwide.</li>
+                    </ul>
                 <p>
-
+                    Expansion into European and North American research and Tech Transfer institutions.
                 </p>
-                <ul>
-                    <li><strong>Investors & Venture Capitalists:</strong> Seeking promising startups.</li>
-                    <li><strong>Industry Partners:</strong> Looking for cutting-edge innovations.</li>
-                    <li><strong>Licensing Opportunities:</strong> Connecting R&D teams worldwide.</li>
-                </ul>
-
-                    Expansion into European and North American research and Tech Transfer institutions.</ol>
-                </ul>
             </section>
             <hr />
             <section>
                 <h2>5. Conclusion</h2>
                 <p>
-                    Tech2Transfer is redefining the technology transfer process by leveraging AI, automation, and 
-                    intelligent matchmaking. By enhancing research visibility, accelerating commercialization, and 
-                    simplifying funding, Tech2Transfer aims to drive global innovation forward.
+                    Tech2Transfer is supporting  the technology transfer process by leveraging AI and automation. By enhancing research visibility and accelerating commercialization, 
+                    Tech2Transfer aims to drive global innovation forward.
                 </p>
                 <p>
                     <strong>Join us in transforming the future of technology transfer.</strong>

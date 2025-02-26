@@ -10,6 +10,7 @@
 
 import HeroLogin from "@/components/HeroLogin";
 import Upload from "@/components/Upload";
+import Whitepaper from "@/components/Whitepaper";
 
 export default async function Home() {
 
@@ -18,6 +19,7 @@ export default async function Home() {
       <main>
         <HeroLogin />
         <Upload />
+        <Whitepaper />
       </main>
     </>
   );

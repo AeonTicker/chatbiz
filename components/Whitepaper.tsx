@@ -132,6 +132,13 @@ const Whitepaper = () => {
                 processing an entire document at once).
 
             </p>
+                <div className="flex justify-center">
+                <img 
+                    src="/images/Orchestration.svg" 
+                    alt="Orchestration Diagram" 
+                    style={{width: "60%", height: "60%"}}
+                />
+                </div>
             </section>
 
 

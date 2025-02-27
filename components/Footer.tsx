@@ -39,7 +39,7 @@ const Footer = () => {
             </p>
 
             <a
-              href="https://knowmybiz.com/?ref=knowmybiz_badge"
+              href="https://tech2transfer.app"
               title="Go to KnowMyBiz"
               target="_blank"
               className="mt-4 inline-block cursor-pointer rounded bg-neutral px-2 py-1 text-sm text-neutral-content ring-1 ring-base-content/10 duration-200 hover:ring-neutral"

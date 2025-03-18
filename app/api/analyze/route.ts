@@ -10,6 +10,7 @@ import { createClient } from "@/utils/supabase/server"; // ✅ Ensure correct im
 import { saveReport } from "@/utils/supabase-report";
 
 
+
 // Use the HuggingFace API key from environment variables.
 const getHfClient = (): HfInference => {
   const hfApiKey = process.env.HUGGINGFACE_API_KEY;
@@ -145,14 +146,19 @@ for (let i = 0; i < questions.length; i++) {
   
   // Call the LLM for this question.
   const MAX_RETRIES = 3;
+  const timeout = 60000; // 1 minute
   let responseMessage: string | undefined;
   
   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
     try {
+      console.log(`Attempt ${attempt}: Waiting up to ${timeout / 1000}s for Hugging Face response...`);
+  
       const chatCompletion = await hfClient.chatCompletion({
         model: "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
         messages,
-        max_tokens: 3000,
+        max_tokens: 10500,
+        timeout
+
       });
   
       responseMessage = chatCompletion.choices?.[0]?.message?.content;

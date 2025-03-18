@@ -142,17 +142,36 @@ for (let i = 0; i < questions.length; i++) {
   console.log(`Calling HuggingFace API for question ${i+1} with prompt length:`, JSON.stringify(messages).length);
   
   // Call the LLM for this question.
-  const chatCompletion = await client.chatCompletion({
-    model: "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
-    messages,
-    max_tokens: 3000
-  });
+  const MAX_RETRIES = 3;
+  let responseMessage: string | undefined;
   
-  const responseMessage = chatCompletion.choices?.[0]?.message?.content;
+  for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+    try {
+      const chatCompletion = await client.chatCompletion({
+        model: "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+        messages,
+        max_tokens: 3000,
+      });
+  
+      responseMessage = chatCompletion.choices?.[0]?.message?.content;
+  
+      if (responseMessage) break; // Successfully got a response, exit retry loop
+  
+    } catch (error) {
+      console.warn(`Attempt ${attempt} failed:`, error);
+      if (attempt === MAX_RETRIES) {
+        throw new Error(`Hugging Face API failed after ${MAX_RETRIES} attempts.`);
+      }
+      // Exponential back-off before retrying
+      await new Promise((res) => setTimeout(res, 1000 * 2 ** (attempt - 1)));
+    }
+  }
+  
   if (!responseMessage) {
-    console.error(`No response returned for question ${i + 1}`, chatCompletion);
+    console.error(`No response after ${MAX_RETRIES} retries.`);
     continue;
   }
+  
   
 // Clean up the response.
 const cleanedResponse = responseMessage

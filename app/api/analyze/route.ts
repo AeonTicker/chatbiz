@@ -11,11 +11,13 @@ import { saveReport } from "@/utils/supabase-report";
 
 
 // Use the HuggingFace API key from environment variables.
-const hfApiKey = process.env.HUGGINGFACE_API_KEY;
-if (!hfApiKey) {
-  throw new Error("HuggingFace API key is not defined in environment variables.");
-}
-const client = new HfInference(hfApiKey);
+const getHfClient = (): HfInference => {
+  const hfApiKey = process.env.HUGGINGFACE_API_KEY;
+  if (!hfApiKey) {
+    throw new Error("HuggingFace API key is not defined in environment variables.");
+  }
+  return new HfInference(hfApiKey);
+};
 
 // Approximate token count (assumes ~4 characters per token)
 const approximateTokenCount = (text: string): number => Math.ceil(text.length / 4);
@@ -24,7 +26,7 @@ const approximateTokenCount = (text: string): number => Math.ceil(text.length / 
 const MAX_CONTEXT_TOKENS = 10000;
 
 export async function POST(request: NextRequest) {
-
+    const hfClient = getHfClient(); // ✅ runtime initialization
     // ✅ Initialize Supabase
     const supabase = await createClient();
 
@@ -147,7 +149,7 @@ for (let i = 0; i < questions.length; i++) {
   
   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
     try {
-      const chatCompletion = await client.chatCompletion({
+      const chatCompletion = await hfClient.chatCompletion({
         model: "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
         messages,
         max_tokens: 3000,

@@ -20,7 +20,7 @@ const links: {
   label: string;
 }[] = [
   {
-    href: "/#pricing",
+    href: "/pricing",
     label: "Pricing",
   },
   {

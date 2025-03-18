@@ -27,18 +27,18 @@ const config = {
         //  REQUIRED - Name of the plan, displayed on the pricing page
         name: "Starter",
         // A friendly description of the plan, displayed on the pricing page. Tip: explain why this plan and not others
-        description: "Perfect for small projects",
+        description: "Perfect for starting projects",
         // The price you want to display, the one user will be charged on Stripe.
-        price: 99,
+        price: 29,
         // If you have an anchor price (i.e. $29) that you want to display crossed out, put it here. Otherwise, leave it empty
-        priceAnchor: 149,
+        priceAnchor: 99,
         features: [
           {
-            name: "NextJS boilerplate",
+            name: "5 Reports",
           },
-          { name: "User oauth" },
-          { name: "Database" },
-          { name: "Emails" },
+          {
+            name: "Customer Support",
+          }
         ],
       },
       {
@@ -50,17 +50,16 @@ const config = {
         isFeatured: true,
         name: "Advanced",
         description: "You need more power",
-        price: 149,
-        priceAnchor: 299,
+        price: 499,
+        priceAnchor: 1299,
         features: [
           {
-            name: "NextJS boilerplate",
+            name: "Unlimited reports",
           },
-          { name: "User oauth" },
-          { name: "Database" },
-          { name: "Emails" },
-          { name: "1 year of updates" },
-          { name: "24/7 support" },
+          { name: "Custom Fine Tuning" },
+          { name: "Scoring System" },
+          { name: "Access to Industry Partners " },
+          { name: "Enterprise Support" },
         ],
       },
     ],

@@ -144,7 +144,7 @@ for (let i = 0; i < questions.length; i++) {
     }
   ];
   console.log(`Calling HuggingFace API for question ${i+1} with prompt length: ${totalTokensForQuestion}`);
-  
+
   // Call the LLM for this question.
   const MAX_RETRIES = 3;
   const timeout = 60000; // 1 minute

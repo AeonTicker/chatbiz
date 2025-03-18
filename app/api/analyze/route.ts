@@ -143,7 +143,7 @@ for (let i = 0; i < questions.length; i++) {
       content: `${question}\n\n${selectedContextForQuestion}`
     }
   ];
-  console.log(`Calling HuggingFace API for question ${i+1} with prompt length:`, JSON.stringify(messages).length);
+  console.log(`Calling HuggingFace API for question ${i+1} with prompt length: ${totalTokensForQuestion}`);
   
   // Call the LLM for this question.
   const MAX_RETRIES = 3;
@@ -157,7 +157,6 @@ for (let i = 0; i < questions.length; i++) {
       const chatCompletion = await hfClient.chatCompletion({
         model: "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
         messages,
-        max_tokens: 10500,
         timeout
 
       });

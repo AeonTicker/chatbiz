@@ -33,7 +33,7 @@ export const createCheckout = async ({
       throw new Error("Stripe secret key is not defined");
     }
     const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-      apiVersion: "2025-01-27.acacia", // TODO: update this when Stripe updates their API
+      apiVersion: "2025-02-24.acacia", // TODO: update this when Stripe updates their API
       typescript: true,
     });
 
@@ -99,7 +99,7 @@ export const createCustomerPortal = async ({
     throw new Error("Stripe secret key is not defined");
   }
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-    apiVersion: "2025-01-27.acacia", // TODO: update this when Stripe updates their API
+    apiVersion: "2025-02-24.acacia", // TODO: update this when Stripe updates their API
     typescript: true,
   });
 
@@ -118,7 +118,7 @@ export const findCheckoutSession = async (sessionId: string) => {
       throw new Error("Stripe secret key is not defined");
     }
     const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-      apiVersion: "2025-01-27.acacia", // TODO: update this when Stripe updates their API
+      apiVersion: "2025-02-24.acacia", // TODO: update this when Stripe updates their API
       typescript: true,
     });
 

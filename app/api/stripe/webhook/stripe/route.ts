@@ -40,18 +40,18 @@ export async function POST(req: NextRequest) {
     switch (event.type) {
       case "checkout.session.completed": {
         const stripeObject: Stripe.Checkout.Session = event.data.object as Stripe.Checkout.Session;
-        const session = await findCheckoutSession(stripeObject.id);
+        const session = stripeObject.line_items ? stripeObject : await findCheckoutSession(stripeObject.id);
 
         const customerId = session?.customer;
-        const priceId = session?.line_items?.data[0]?.price?.id ?? null;
+        const priceId = session?.line_items?.data.length && session.line_items.data[0].price ? session.line_items.data[0].price.id : null;
         const userId = stripeObject.client_reference_id;
         const plan = configFile.stripe.plans.find((p) => p.priceId === priceId);
 
         if (!plan) break;
 
-        const { data: user, error } = await supabase.from("users").select("*").eq("id", userId).single();
+        const { data: userRecord, error } = await supabase.from("users").select("*").eq("id", userId).single();
 
-        if (error) {
+        if (error || !userRecord) {
           console.error("No user found");
           throw new Error("No user found");
         }
@@ -68,9 +68,9 @@ export async function POST(req: NextRequest) {
       case "customer.subscription.deleted": {
         const stripeObject: Stripe.Subscription = event.data.object as Stripe.Subscription;
         const subscription = await stripe.subscriptions.retrieve(stripeObject.id);
-        const { data: user } = await supabase.from("users").select("*").eq("customerId", subscription.customer).single();
+        const { data: userRecord } = await supabase.from("users").select("*").eq("customerId", subscription.customer).single();
 
-        if (user) {
+        if (userRecord) {
           await supabase.from("users").update({ hasAccess: false }).eq("customerId", subscription.customer);
         }
         break;
@@ -78,19 +78,26 @@ export async function POST(req: NextRequest) {
 
       case "invoice.paid": {
         const stripeObject: Stripe.Invoice = event.data.object as Stripe.Invoice;
-        const priceId = stripeObject.lines.data[0].price?.id ?? null;
+        const priceId = stripeObject.lines.data[0]?.price?.id ?? null;
         const customerId = stripeObject.customer;
 
-        const { data: user } = await supabase.from("users").select("*").eq("customerId", customerId).single();
+        const { data: userRecord } = await supabase.from("users").select("*").eq("customerId", customerId).single();
 
-        if (user && user.priceId === priceId) {
+        if (userRecord && userRecord.priceId === priceId && customerId) {
           await supabase.from("users").update({ hasAccess: true }).eq("customerId", customerId);
         }
         break;
       }
 
-      case "invoice.payment_failed":
+      case "invoice.payment_failed": {
+        const stripeObject: Stripe.Invoice = event.data.object as Stripe.Invoice;
+        const customerId = stripeObject.customer;
+        
+        if (customerId) {
+          await supabase.from("users").update({ hasAccess: false }).eq("customerId", customerId);
+        }
         break;
+      }
 
       default:
     }

@@ -20,6 +20,9 @@ const getHfClient = (): HfInference => {
   return new HfInference(hfApiKey);
 };
 
+console.log("HuggingFace API Key:", process.env.HUGGINGFACE_API_KEY ? "Loaded" : "Missing");
+
+
 // Approximate token count (assumes ~4 characters per token)
 const approximateTokenCount = (text: string): number => Math.ceil(text.length / 4);
 

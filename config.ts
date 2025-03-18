@@ -34,7 +34,7 @@ const config = {
         priceAnchor: 99,
         features: [
           {
-            name: "5 Reports",
+            name: "5 Reports - Good Quality",
           },
           {
             name: "Customer Support",
@@ -49,12 +49,12 @@ const config = {
         // This plan will look different on the pricing page, it will be highlighted. You can only have one plan with isFeatured: true
         isFeatured: true,
         name: "Advanced",
-        description: "You need more power",
+        description: "You need potency",
         price: 499,
         priceAnchor: 1299,
         features: [
           {
-            name: "Unlimited reports",
+            name: "Unlimited reports - Highest Quality",
           },
           { name: "Custom Fine Tuning" },
           { name: "Scoring System" },

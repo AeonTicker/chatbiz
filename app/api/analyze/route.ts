@@ -9,7 +9,7 @@ import { saveAnswer } from "@/utils/supabase-answers";
 import { createClient } from "@/utils/supabase/server"; // ✅ Ensure correct import
 import { saveReport } from "@/utils/supabase-report";
 
-
+export const dynamic = "force-dynamic"; // ✅ Prevents Next.js from pre-rendering this route at build time
 
 // Use the HuggingFace API key from environment variables.
 const getHfClient = (): HfInference => {

@@ -23,7 +23,7 @@ const config = {
         priceId:
           process.env.NODE_ENV === "development"
             ? "price_1R4FreCYMsU8uPFdiRqPbFAv"
-            : "T2T Starter",
+            : "price_1R4FreCYMsU8uPFdiRqPbFAv",
         //  REQUIRED - Name of the plan, displayed on the pricing page
         name: "Starter",
         // A friendly description of the plan, displayed on the pricing page. Tip: explain why this plan and not others
@@ -45,7 +45,7 @@ const config = {
         priceId:
           process.env.NODE_ENV === "development"
             ? "price_1R4Fs3CYMsU8uPFdZYUOZPPH"
-            : "T2T Advanced",
+            : "price_1R4Fs3CYMsU8uPFdZYUOZPPH",
         // This plan will look different on the pricing page, it will be highlighted. You can only have one plan with isFeatured: true
         isFeatured: true,
         name: "Advanced",

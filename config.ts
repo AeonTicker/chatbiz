@@ -22,8 +22,8 @@ const config = {
         // REQUIRED — we use this to find the plan in the webhook (for instance if you want to update the user's credits based on the plan)
         priceId:
           process.env.NODE_ENV === "development"
-            ? "prod_RyCGYs64pGGl0M"
-            : "prod_RyCGYs64pGGl0M",
+            ? "price_1R4FreCYMsU8uPFdiRqPbFAv"
+            : "T2T Starter",
         //  REQUIRED - Name of the plan, displayed on the pricing page
         name: "Starter",
         // A friendly description of the plan, displayed on the pricing page. Tip: explain why this plan and not others
@@ -44,8 +44,8 @@ const config = {
       {
         priceId:
           process.env.NODE_ENV === "development"
-            ? "prod_RyCGb64datmtwO"
-            : "prod_RyCGb64datmtwO",
+            ? "price_1R4Fs3CYMsU8uPFdZYUOZPPH"
+            : "T2T Advanced",
         // This plan will look different on the pricing page, it will be highlighted. You can only have one plan with isFeatured: true
         isFeatured: true,
         name: "Advanced",
@@ -76,7 +76,7 @@ const config = {
     // REQUIRED — Email 'From' field to be used when sending other emails, like abandoned carts, updates etc..
     fromAdmin: `Ray at tech2transfer <ray@resend.tech2transfer.app>`,
     // Email shown to customer if need support. Leave empty if not needed => if empty, set up Crisp above, otherwise you won't be able to offer customer support."
-    supportEmail: "codinray@gmail.com",
+    supportEmail: "ray@tech2transfer.app",
   },
   colors: {
     // REQUIRED — The DaisyUI theme to use (added to the main layout.js). Leave blank for default (light & dark mode). If you any other theme than light/dark, you need to add it in config.tailwind.js in daisyui.themes.
